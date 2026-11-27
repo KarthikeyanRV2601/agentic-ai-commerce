@@ -63,7 +63,7 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | Req56 AI account with correction | DECISIONS.md AI usage and ownership |
 | Req57 Additional two hours | Dedicated DECISIONS.md section |
 | Req58 Meaningful commits | Local implementation, validation, and documentation increments |
-| Req59 Public/access-granted repository | Origin configured to supplied GitHub repository; publication unverified because GitHub connections timed out; docs/SUBMISSION.md |
+| Req59 Public/access-granted repository | Published to the supplied GitHub repository on main; remote commit verified against local HEAD; docs/SUBMISSION.md |
 | Req60 Time/incomplete disclosure | docs/TIME_SPENT.md, docs/SUBMISSION.md, DECISIONS.md, and README links |
 | Req61 Timebox | About 1 hour estimated AI-assisted active effort; estimate limitations in docs/TIME_SPENT.md |
 | Req62 No private transcripts | Concise AI account only; no transcript files added |
@@ -98,4 +98,4 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | Doc4 Design record and mockup inputs | DECISIONS.md; confirmed user inputs, review rationale, nine structured decisions, AI corrections, deferrals, and production evolution |
 | Doc5 Separate Markdown guides | docs/API.md, RUNNING.md, BUSINESS_RULES.md, VALIDATION.md, TIME_SPENT.md, SUBMISSION.md |
 | Doc6 README navigation and verified instructions | README links to every guide; local Markdown targets checked; documented demo and curl flow executed |
-| Doc7 Repository and author identity | Supplied origin configured; personal author email applied to unpublished commits; push verification remains blocked by network reachability |
+| Doc7 Repository and author identity | Supplied origin configured; commits use the requested personal email; main pushed and verified against local HEAD |

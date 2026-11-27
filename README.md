@@ -71,5 +71,5 @@ personal review time. See [time spent](docs/TIME_SPENT.md) and the [AI usage acc
 - `examples/demo.py`: executable end-to-end API example.
 
 The submission repository is [KarthikeyanRV2601/the-daily-supply](https://github.com/KarthikeyanRV2601/the-daily-supply).
-The current environment could not reach GitHub for publication verification; see
-[submission status and publishing instructions](docs/SUBMISSION.md#intentional-limitations-and-incomplete-work).
+The `main` branch has been published and checked against the local commit; see
+[submission status and delivery verification](docs/SUBMISSION.md#publication-status).

@@ -325,9 +325,9 @@ administration, quote acknowledgement, coupon expiry/customer ownership/stacking
 migrations, pagination, idempotency expiry, rate limiting, a production HTTP server, metrics, and
 multi-host deployment. None is needed to demonstrate the required core invariants.
 
-Repository publication remains unverified. The supplied destination is configured as origin, but GitHub HTTPS and SSH connections timed out
-from this environment. Local meaningful commits are included. See [SUBMISSION.md](docs/SUBMISSION.md)
-for the destination, delivery checks, and incomplete-publication disclosure.
+The repository has been published to the supplied GitHub origin on `main`, and the remote commit
+was verified against local HEAD. Meaningful implementation and documentation commits are included.
+See [SUBMISSION.md](docs/SUBMISSION.md) for the destination and delivery verification commands.
 
 ## AI usage and ownership
 

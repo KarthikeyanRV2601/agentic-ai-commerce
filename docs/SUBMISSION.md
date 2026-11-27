@@ -42,6 +42,7 @@ commits; no feature work was artificially split or backdated to create a mislead
 | Replace warehouse hero with coffee and tea lifestyle imagery | User-directed relevance improvement |
 | docs: split API reference, run guide, and business rules from README | Separate evaluator/client guides |
 | docs: record validation evidence, design inputs, time, and submission handoff | Final reasoning and validation record |
+| docs: confirm successful GitHub publication | Replace the earlier connection-blocked status with verified delivery |
 
 At the owner's request, unpublished commits use the supplied personal email. Re-authoring changes
 commit IDs; file contents, commit messages, ordering, and original dates are preserved. This is an
@@ -60,6 +61,16 @@ normal/discounted checkout, invalid/redeemed coupons, milestone eligibility, sto
 administrator reporting. Approximate active effort is **about 1 hour**, excluding unreported personal
 review time. See the validation/time documents for evidence and limitations.
 
+## Publication status
+
+Published successfully to `main` on **27 November 2026**. The remote branch hash returned by
+`git ls-remote origin refs/heads/main` matched local `git rev-parse HEAD`. The earlier network
+connectivity blocker was resolved, and the prepared implementation/documentation history was pushed
+without force. Commits use the requested personal author and committer email.
+
+The final handoff reports the delivery commit. Use the commands below to verify the current remote
+branch whenever reviewing a later revision.
+
 ## Intentional limitations and incomplete work
 
 - Payment is simulated checkout success. There are no real charges, taxes, shipping, or refunds.
@@ -68,8 +79,6 @@ review time. See the validation/time documents for evidence and limitations.
   deployment would use a production server and database/locking strategy described in DECISIONS.md.
 - Product administration, quote acknowledgement, coupon expiry/ownership, pagination, schema upgrades,
   rate limiting, observability, and process-kill/load testing are intentionally deferred.
-- Remote publication is not yet verified: HTTPS and SSH GitHub connections timed out from the current
-  environment. The origin is configured, but local preparation must not be mistaken for a successful push.
 
 ## Publishing / verifying delivery
 
