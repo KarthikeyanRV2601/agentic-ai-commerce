@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0eee9">
+  <meta name="description" content="The Daily Supply — a considered collection of everyday essentials.">
+  <title>The Daily Supply · Products</title>
+  <link rel="icon" href="/assets/warehouse.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 0V6a4 4 0 0 1 8 0v1m-8 4a4 4 0 0 0 8 0"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-5m5 5V7m5 9v-8"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4V5Zm12 0v2m0 3v1m0 3v1m0 2v2"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 0 8m0-13v5h-5"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C7 2 2 9 7 16s15 3 13-13ZM5 21 16 9"/></symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 8h12v8a5 5 0 0 1-10 0L4 8Zm12 1h2a3 3 0 0 1 0 6h-2M3 22h17M7 2v2m5-2v2"/></symbol>
+      <symbol id="i-kettle" viewBox="0 0 24 24"><path d="M6 10h11l3 10H4l2-10Zm3-3V5a3 3 0 0 1 6 0v2M4 13l-3-3m17 1h2a3 3 0 0 1 0 6M9 7h6"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M2 4h20l-7 11v5l-6 2v-7L2 4Zm4 4h12"/></symbol>
+    </defs>
+  </svg>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#products" aria-label="The Daily Supply home"><svg class="brand-mark" aria-hidden="true"><use href="#i-sun"/></svg><span>The Daily<span class="brand-second">Supply<span class="brand-period">.</span></span></span></a>
+      <span class="nav-label">YOUR STOREFRONT</span>
+      <nav>
+        <a href="#products" class="nav-link" data-nav="products"><svg class="icon"><use href="#i-box"/></svg>Products<span class="nav-end">↗</span></a>
+        <a href="#cart" class="nav-link" data-nav="cart"><svg class="icon"><use href="#i-bag"/></svg>Your cart<span id="cart-count" class="nav-count">0</span></a>
+      </nav>
+      <span class="nav-label admin-label">ADMINISTRATION</span>
+      <nav>
+        <a href="#report" class="nav-link" data-nav="report"><svg class="icon"><use href="#i-chart"/></svg>Overview</a>
+        <a href="#coupons" class="nav-link" data-nav="coupons"><svg class="icon"><use href="#i-ticket"/></svg>Coupons</a>
+      </nav>
+      <div class="sidebar-note"><svg class="icon"><use href="#i-leaf"/></svg><p>A little more intention.<br>A little better every day.</p></div>
+      <div class="sidebar-footer"><span class="store-avatar">ds</span><div><strong>The Daily Supply</strong><span id="connection-state">Connecting to store…</span></div><span id="connection-dot" class="connection-dot"></span></div>
+    </aside>
+    <div class="workspace">
+      <header class="hero">
+        <div class="hero-top"><span>CONSIDERED GOODS. EVERYDAY LIVING.</span><span class="hero-edition">THE DAILY EDIT — NO. 001</span></div>
+        <div class="hero-copy"><p>Good things.<br>Every day.</p><span>A few essentials. A little ritual. All you need.</span></div>
+        <div class="hero-bottom"><span>THE DAILY SUPPLY CO.</span><span>SELECTED WITH PURPOSE <span aria-hidden="true">↗</span></span></div>
+      </header>
+      <main id="main" tabindex="-1" aria-busy="true"><div class="loading-state"><span class="loader"></span>Getting the store ready…</div></main>
+      <footer class="workspace-footer"><span>Everyday essentials, thoughtfully selected.</span><span>THE DAILY SUPPLY © 2026</span></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">Please enable JavaScript to browse the store and manage your cart.</p></noscript>
+</body>
+</html>

@@ -1,7 +1,7 @@
-# Transactional ecommerce backend
+# The Daily Supply — transactional ecommerce application
 
-Python JSON API with SQLite persistence, atomic checkout, durable idempotency, milestone coupons,
-and reconcilable reporting. Uses only the Python standard library: no package installation,
+Browser storefront and Python JSON API with SQLite persistence, atomic checkout, durable idempotency,
+milestone coupons, and reconcilable reporting. Uses only the Python standard library: no package installation,
 database server, credentials, or private services are required.
 
 ## Setup and run
@@ -23,6 +23,27 @@ To try another configuration without destroying existing data, select a new `--d
 The included HTTP server is intended for local assignment evaluation. Authentication and
 authorization are intentionally absent. **Every `/admin/*` route is administrative.**
 
+### Browser frontend
+
+Open **http://127.0.0.1:8000/** after starting the server. No frontend build or package install is needed.
+All fonts, illustrations, styles, and scripts are local; the frontend has no CDN dependency.
+
+- **Products:** search by name or ID, filter by collection, inspect prices/stock, and add items.
+- **Your cart:** change quantities, remove products, enter an optional coupon, and place an order.
+  A confirmed order displays its immutable receipt. Continue shopping to begin another cart.
+- **Administration → Overview:** gross/net revenue, discounts, successful orders, purchased product
+  quantities, and generated/available/redeemed coupon counts. Refresh to fetch current metrics.
+- **Administration → Coupons:** generate a coupon for an eligible milestone and use an available code
+  in your cart. An eligibility error explains the next required order count.
+
+The browser retains its cart ID in localStorage. Checkout saves its key and coupon intent **before**
+sending the request. A lost response or server error preserves that intent, locks cart/coupon edits,
+and offers **Retry checkout**; reloading restores the same pending request. A definitive business
+failure releases the lock so stock quantities or coupon codes can be corrected. A completed cart
+restores its historical receipt after reload. Browser storage must be enabled to checkout.
+Other devices and browsers have independent active carts. The UI provides no sign-in or admin access
+control, consistent with the assignment. Prices and discounts are finalized by the backend.
+
 ### Seed catalog
 
 All prices are integer USD cents; initial quantities are shown below. Carts do not reserve inventory.
@@ -41,6 +62,16 @@ All prices are integer USD cents; initial quantities are shown below. Carts do n
 python3 -m unittest discover -s tests -v
 python3 -m compileall -q ecommerce tests examples
 ```
+
+Optional JavaScript behavior tests require Node.js 18+ (Node is not needed to run the application):
+
+```sh
+node --test tests/checkout_state.test.mjs
+```
+
+These verify stable checkout intent across retries/reloads, coupon-payload preservation, cross-cart
+protection, and classification of ambiguous versus definitive failures. HTTP tests additionally check
+frontend asset MIME types, HEAD responses, restrictive asset routing, and the existing JSON API.
 
 Tests use temporary databases and ephemeral localhost ports; they do not modify the running store.
 They exercise competing inventory purchases through separate store instances and actual HTTP
@@ -95,6 +126,10 @@ Body limit: 65,536 bytes. No trailing slash is required or accepted. Path IDs be
 Responses are JSON with `Cache-Control: no-store`. All timestamps are UTC ISO 8601 strings.
 
 ### Endpoints
+
+The frontend lives at `GET /` (`200 text/html`). Its local files are served from explicit
+`/assets/*` paths with the appropriate CSS/JavaScript/SVG MIME types; GET and HEAD are supported.
+These routes use a same-origin content security policy and never expose arbitrary filesystem paths.
 
 | Method and path | Request body | Success response | Important errors |
 |---|---|---|---|
@@ -219,6 +254,7 @@ parser itself may use its built-in error response. Chunked request bodies are un
 - `ecommerce/db.py`, `schema.sql`: initialization, seed data, transactional connection boundaries, constraints.
 - `ecommerce/service.py`: carts, checkout, coupons, and reports.
 - `ecommerce/http.py`, `__main__.py`: HTTP mapping and CLI.
+- `ecommerce/static/`: responsive storefront, checkout state handling, and local SVG illustrations.
 - `tests/`: business-rule, rollback, concurrency, persistence, and HTTP tests.
 - `examples/demo.py`: executable API example.
 - `DECISIONS.md`: design reasoning and limitations.

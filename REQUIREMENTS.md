@@ -54,7 +54,7 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | Req47 Competing/repeated test | Barrier-released domain and real HTTP races |
 | Req48 Invariants | DECISIONS.md scope and invariants |
 | Req49 Ambiguities | Explicit choices in README and DECISIONS.md |
-| Req50 Five material decisions | Eight decision sections with context/options/choice/why/consequences |
+| Req50 Five material decisions | Nine decision sections with context/options/choice/why/consequences |
 | Req51 Transaction/concurrency/retry | First three decisions and production evolution |
 | Req52 Money rules | Integer money decision and README |
 | Req53 Error choices | Stable error codes decision and README |
@@ -68,3 +68,14 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | Req61 Timebox | Initial implementation within the maximum; final elapsed estimate |
 | Req62 No private transcripts | Concise AI account only; no transcript files added |
 | Req63 Database explanation | SQLite selected, no external database server; README and decisions |
+
+## Requested frontend
+
+| Requirement | Implementation / evidence |
+|---|---|
+| UI1 Product browsing | Products view, text search, category filters, price/stock display; browser walkthrough |
+| UI2 Cart management | Add, quantity controls, absolute quantity input, remove, reload persistence; browser walkthrough |
+| UI3 Coupon checkout and safe retry | Coupon input, persisted intent, retry lock, immutable receipt; 5 JavaScript tests and browser checkout validation |
+| UI4 Administrator report | Revenue/discount/order metrics, purchased quantities, coupon counts, refresh; browser reconciliation |
+| UI5 Reference style | Pale sidebar, wide warehouse banner, restrained colors, bordered cards; desktop visual inspection |
+| UI6 Integration and validation | Same-origin allowlisted static serving; 23 Python tests, 5 JavaScript tests, real browser walkthrough and 390px bounds check |

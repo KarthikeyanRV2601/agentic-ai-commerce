@@ -105,6 +105,36 @@ class HTTPTests(unittest.TestCase):
         for path in ("/admin/report", "/admin/orders", "/admin/coupons"):
             self.assertEqual(self.request("GET", path)[0], 200)
 
+    def test_frontend_assets_are_allowlisted_and_api_remains_json(self):
+        for path, content_type, marker in (
+            ("/", "text/html", b"The Daily Supply"),
+            ("/assets/app.js", "text/javascript", b"prepareCheckout"),
+            ("/assets/styles.css", "text/css", b".app-shell"),
+            ("/assets/checkout-state.mjs", "text/javascript", b"shouldRetainCheckout"),
+            ("/assets/warehouse.svg", "image/svg+xml", b"<svg"),
+        ):
+            with self.subTest(path=path):
+                connection = HTTPConnection("127.0.0.1", self.server.server_port, timeout=10)
+                try:
+                    connection.request("GET", path)
+                    response = connection.getresponse()
+                    body = response.read()
+                    self.assertEqual(response.status, 200)
+                    self.assertTrue(response.getheader("Content-Type").startswith(content_type))
+                    self.assertIn(marker, body)
+                    self.assertEqual(response.getheader("X-Content-Type-Options"), "nosniff")
+                    self.assertIn("default-src 'self'", response.getheader("Content-Security-Policy"))
+                    connection.request("HEAD", path)
+                    head = connection.getresponse()
+                    self.assertEqual(head.status, 200)
+                    self.assertEqual(int(head.getheader("Content-Length")), len(body))
+                    self.assertEqual(head.read(), b"")
+                finally:
+                    connection.close()
+        for path in ("/assets/../db.py", "/assets/%2e%2e/db.py", "/assets/schema.sql", "/index.html"):
+            self.assertEqual(self.request("GET", path)[0], 404)
+        self.assertEqual(self.request("POST", "/")[0], 405)
+
     def test_admin_coupon_generation_checkout_and_replay_conflict(self):
         for _ in range(2):
             cart = self.cart()

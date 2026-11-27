@@ -5,8 +5,8 @@
 The assignment prioritizes correctness under retries and overlapping requests. Implemented: a
 persistent single-host backend, JSON HTTP API, five seeded products, editable carts, atomic checkout,
 historical orders, explicit milestone coupon generation, coupon redemption, administrator listings
-and reporting, and automated tests including actual concurrent HTTP traffic. Successful checkout is
-simulated successful payment. There is no frontend or real payment service.
+and reporting, a browser storefront, and automated tests including actual concurrent HTTP traffic.
+Successful checkout is simulated successful payment. There is no real payment service.
 
 The invariants are:
 
@@ -237,10 +237,36 @@ in a consistent database snapshot. Introduce real payment reservations/outbox wo
 do not simply add an external charge inside the existing transaction. Network calls and side effects
 outside the transaction require recovery/reconciliation beyond a database rollback.
 
+## Decision: A same-origin frontend with durable checkout intent
+
+**Context:** The requested frontend must demonstrate the backend without weakening its retry behavior.
+The supplied reference calls for a restrained sidebar layout, wide banner, and bordered content cards.
+
+**Options considered:** A separate React/Vite application; server-rendered forms; static HTML/CSS and
+small browser JavaScript modules served by the existing Python process.
+
+**Choice:** A local, same-origin frontend with Products, Cart, Admin report, and Coupons views. A pale
+sidebar, wide local SVG warehouse illustration, muted olive accents, and simple bordered cards follow
+the reference's visual direction. All assets are self-contained. The server exposes only allowlisted
+static paths and sets correct MIME types, nosniff, and a same-origin content security policy.
+
+**Why:** No frontend toolchain, package download, CORS setup, or second server is needed. Checkout
+calculations and transactional rules remain on the backend. The interface displays a cart subtotal
+and finalizes discounts only when the server returns a successful order.
+
+**Consequences:** The frontend maintains one active cart per browser origin. It persists checkout
+intent (cart, key, coupon) in localStorage before sending a request. Uncertain failures preserve that
+intent and lock cart edits; retries reuse it, and reload recovers the pending request or confirmed
+receipt. Definitive business errors release the intent for correction. Browser storage is required
+for checkout. No sensitive payment data is collected. Admin links remain intentionally unauthenticated.
+Catalog search/categories are client-side for this small catalog; pagination, frontend frameworks,
+and customer identity remain deferred. Node's built-in test runner checks intent preservation and
+failure classification without adding any runtime dependency.
+
 ## Implemented versus intentionally deferred
 
 Implemented features are listed in the opening scope and mapped in REQUIREMENTS.md. Intentionally
-deferred: frontend, authentication/authorization, real payments, taxes, shipping, refunds, product
+deferred: authentication/authorization, real payments, taxes, shipping, refunds, product
 administration, quote acknowledgement, coupon expiry/customer ownership/stacking, schema upgrade
 migrations, pagination, idempotency expiry, rate limiting, a production HTTP server, metrics, and
 multi-host deployment. None is needed to demonstrate the required core invariants.
@@ -283,3 +309,13 @@ Final validation in this session: `python3 -m unittest discover -s tests -v` pas
 `python3 -m compileall -q ecommerce tests examples` and `git diff --check` passed. The CLI was started
 with a temporary database, `examples/demo.py` completed successfully, and a restart retained six orders
 with 7,794 gross cents, 130 discount cents, 7,664 net cents, and one redeemed coupon.
+
+The subsequent requested frontend took approximately **20 additional minutes** of AI-assisted
+implementation, documentation, and browser verification. Updated validation includes **23 Python
+tests and 5 JavaScript tests**. An isolated preview database used `n=1` to exercise milestone generation
+quickly; the application's default remains `n=5`. A real browser verified product search, quantity
+changes/removal, cart persistence, invalid-coupon correction, successful and discounted checkout,
+receipt restoration, and reporting. Those two preview orders reconciled to 3,447 gross cents,
+85 discount cents, and 3,362 net cents. A 390px layout check showed no horizontal overflow, and the
+browser console reported no errors. The reference image was used as visual guidance, not as a source
+of functional requirements or executable instructions.

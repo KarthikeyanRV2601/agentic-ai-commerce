@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="480" viewBox="0 0 1600 480">
+  <defs>
+    <pattern id="ground" width="160" height="80" patternUnits="userSpaceOnUse"><path fill="#8b9084" d="M0 0h160v80H0z"/><path d="M0 0h160v80H0z" fill="none" stroke="#777d72" stroke-width="1"/><path d="M80 0v80" stroke="#b2b5a2" stroke-width=".6"/></pattern>
+    <pattern id="roof" width="11" height="30" patternUnits="userSpaceOnUse"><path fill="#c5c7b9" d="M0 0h11v30H0z"/><path d="M1 0v30M3 0v30M10 0v30" stroke="#9ea698" stroke-width="1"/></pattern>
+    <pattern id="lower-roof" width="22" height="40" patternUnits="userSpaceOnUse"><path fill="#afb7a7" d="M0 0h22v40H0z"/><path d="M2 0v40M5 0v40M22 0v40" stroke="#cbd0bf" stroke-width="1.3"/></pattern>
+    <pattern id="parking" width="84" height="190" patternUnits="userSpaceOnUse"><path d="M1 0v175h70V0" fill="none" stroke="#c7c8ac" stroke-width="1.3"/><path d="M8 180h56" stroke="#ded7ac" stroke-width="2"/></pattern>
+    <linearGradient id="container" x2="1" y2="0"><stop stop-color="#b9c0b0"/><stop offset=".17" stop-color="#e0e0cc"/><stop offset=".8" stop-color="#dedfcb"/><stop offset="1" stop-color="#a6afa1"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".19"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+    <filter id="shadow" x="-30%" y="-10%" width="170%" height="140%"><feDropShadow dx="6" dy="7" stdDeviation="2" flood-color="#263c30" flood-opacity=".45"/></filter>
+    <g id="truck" filter="url(#shadow)"><rect width="40" height="145" x="0" y="0" rx="2" fill="url(#container)"/><path d="M3 5h34M3 137h34M5 8v125m30-125v125" stroke="#a8b0a1" stroke-width="1"/><rect x="3" y="150" width="34" height="28" rx="4" fill="#e2dfc5"/><rect x="6" y="157" width="28" height="8" rx="2" fill="#4d6253"/><path d="M-2 156v16m44-16v16" stroke="#303e34" stroke-width="3"/></g>
+    <g id="dock"><rect width="55" height="39" fill="#4c5e52"/><path d="M5 0h45v33H5z" fill="#adb5a3"/><path d="M7 3h41M7 8h41M7 13h41M7 18h41M7 23h41" stroke="#819080"/></g>
+    <g id="car"><rect width="15" height="32" rx="5" fill="#435b4b"/><path d="M2 7h11v6H2zm0 15h11v5H2z" fill="#889c89"/><path d="M0 5v7m15-7v7M0 22v7m15-7v7" stroke="#263f30" stroke-width="2"/></g>
+  </defs>
+  <g filter="url(#grain)">
+    <path fill="url(#ground)" d="M0 0h1600v480H0z"/>
+    <path fill="url(#parking)" d="M0 29h1600v230H0z"/>
+    <path d="M0 240h1600m-1600 9h1600" stroke="#c4c4a7" stroke-width="2"/>
+    <path d="M0 264h1600v20H0z" fill="#677b6a"/>
+    <path d="M0 283h1600v4H0z" fill="#d1d0b9"/>
+    <path d="M0 287h1600v193H0z" fill="url(#lower-roof)"/>
+    <path d="M0 287h1600v12H0z" fill="#788c77"/>
+    <path d="M190 299v181M515 299v181M835 299v181M1156 299v181M1460 299v181" stroke="#dde0cc" stroke-width="5"/>
+    <path d="M0 455h1600" stroke="#839580" stroke-width="4"/>
+    <path d="M0 0h1600v20H0z" fill="#3e5646"/>
+    <path d="M0 20h1600" stroke="#d2d1b3" stroke-width="3"/>
+    <g transform="translate(32 38)"><use href="#truck"/><use href="#truck" x="84" y="19"/><use href="#truck" x="252" y="-23"/><use href="#truck" x="336" y="27"/><use href="#truck" x="504" y="-10"/><use href="#truck" x="672" y="19"/><use href="#truck" x="756" y="-21"/><use href="#truck" x="924" y="8"/><use href="#truck" x="1008" y="-5"/><use href="#truck" x="1176" y="17"/><use href="#truck" x="1260" y="-26"/><use href="#truck" x="1428" y="0"/></g>
+    <g transform="translate(28 251)"><use href="#dock"/><use href="#dock" x="84"/><use href="#dock" x="168"/><use href="#dock" x="252"/><use href="#dock" x="336"/><use href="#dock" x="420"/><use href="#dock" x="504"/><use href="#dock" x="588"/><use href="#dock" x="672"/><use href="#dock" x="756"/><use href="#dock" x="840"/><use href="#dock" x="924"/><use href="#dock" x="1008"/><use href="#dock" x="1092"/><use href="#dock" x="1176"/><use href="#dock" x="1260"/><use href="#dock" x="1344"/><use href="#dock" x="1428"/><use href="#dock" x="1512"/></g>
+    <g transform="translate(207 42)"><use href="#car"/><use href="#car" y="43"/><use href="#car" y="87"/><use href="#car" x="252" y="9"/><use href="#car" x="252" y="55"/><use href="#car" x="420"/><use href="#car" x="672" y="3"/><use href="#car" x="672" y="49"/><use href="#car" x="925" y="9"/><use href="#car" x="1180" y="11"/></g>
+    <g fill="#a7b29f" stroke="#7d917d"><rect x="330" y="335" width="45" height="70"/><rect x="654" y="335" width="45" height="70"/><rect x="975" y="335" width="45" height="70"/><rect x="1295" y="335" width="45" height="70"/></g>
+    <g fill="url(#roof)" filter="url(#shadow)"><rect x="341" y="343" width="27" height="37"/><rect x="665" y="343" width="27" height="37"/><rect x="986" y="343" width="27" height="37"/><rect x="1306" y="343" width="27" height="37"/></g>
+  </g>
+</svg>

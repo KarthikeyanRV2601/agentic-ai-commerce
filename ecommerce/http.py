@@ -3,6 +3,7 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import logging
+from pathlib import Path
 import re
 import sqlite3
 from urllib.parse import unquote, urlsplit
@@ -12,6 +13,14 @@ from .service import APIError
 
 LOG = logging.getLogger(__name__)
 MAX_BODY_BYTES = 65536
+STATIC_ROOT = Path(__file__).with_name("static")
+STATIC_ROUTES = {
+    "/": ("index.html", "text/html; charset=utf-8"),
+    "/assets/styles.css": ("styles.css", "text/css; charset=utf-8"),
+    "/assets/app.js": ("app.js", "text/javascript; charset=utf-8"),
+    "/assets/checkout-state.mjs": ("checkout-state.mjs", "text/javascript; charset=utf-8"),
+    "/assets/warehouse.svg": ("warehouse.svg", "image/svg+xml"),
+}
 
 
 def unique_object(pairs):
@@ -83,6 +92,15 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         method = self.command
         store = self.server.store
+        if path in STATIC_ROUTES:
+            if method not in {"GET", "HEAD"}:
+                raise APIError(405, "METHOD_NOT_ALLOWED", "Static files support GET and HEAD",
+                               {"allowed": ["GET", "HEAD"]})
+            filename, content_type = STATIC_ROUTES[path]
+            return 200, (STATIC_ROOT / filename).read_bytes(), {
+                "Content-Type": content_type,
+                "Content-Security-Policy": "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+            }
         routes = (
             (r"/health", {"GET"}),
             (r"/products", {"GET"}),
@@ -175,12 +193,13 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             LOG.exception("Unhandled request failure")
             status, body, headers = self._internal_error()
-        encoded = json.dumps(body, separators=(",", ":"), allow_nan=False).encode()
+        encoded = body if isinstance(body, bytes) else json.dumps(body, separators=(",", ":"), allow_nan=False).encode()
         try:
             self.send_response(status)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Type", headers.pop("Content-Type", "application/json; charset=utf-8"))
             self.send_header("Content-Length", str(len(encoded)))
             self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
             for key, value in headers.items():
                 self.send_header(key, value)
             self.end_headers()
