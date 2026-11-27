@@ -1,0 +1,70 @@
+# Requirement coverage
+
+IDs match the checklist extracted from the assignment in the chat. File/method references are
+relative to this repository. Tests are in `tests/test_store.py` and `tests/test_http.py`.
+
+| Requirement | Implementation / evidence |
+|---|---|
+| Req1 Product fields | `schema.sql` products; `Store.list_products()` |
+| Req2 Five seeds | `db.py` SEED_PRODUCTS; cart/catalog test |
+| Req3 Limited stock | Two kettles; domain and HTTP overselling tests |
+| Req4 Create/retrieve carts | `create_cart()`, `get_cart()`; HTTP lifecycle test |
+| Req5 Multiple products/quantities | `cart_items`; multi-line rollback and rounding tests |
+| Req6 Add item | `set_item(add=True)`; cart and HTTP lifecycle tests |
+| Req7 Change quantity | `set_item(add=False)`; cart and HTTP lifecycle tests |
+| Req8 Remove item | `remove_item()`; cart and HTTP lifecycle tests |
+| Req9 Invalid item/quantity rejection | Product lookup and strict integer bounds; cart validation test |
+| Req10 Cart prices/totals | `_cart_view()`; cart totals test |
+| Req11 Price changes | Current prices at checkout; historical snapshot test; DECISIONS.md |
+| Req12 Availability changes | Revalidate without reservation; inventory-change test |
+| Req13 Checkout creates validated order | `checkout()`; empty-cart and lifecycle tests |
+| Req14 One checkout per cart | Transaction + UNIQUE cart_id; competing different-key test |
+| Req15 Safe retries | `checkout_requests`; same-key race, restart, and HTTP replay tests |
+| Req16 No overselling | Immediate writer transaction + conditional deduction; stock races |
+| Req17 Historical order | `order_items` snapshots; product-change test |
+| Req18 Exact money | Integer cents and half-up order rounding; rounding tests |
+| Req19 Useful errors | `APIError`, HTTP envelope; validation/conflict tests; README |
+| Req20 Payment choice | Atomic checkout represents success; documented alternatives |
+| Req21 Retrieve order | `get_order()`; HTTP lifecycle and demo |
+| Req22 Configure n/x | CLI + persisted settings; configuration validation test |
+| Req23 Every nth successful order | Count committed orders, allocate milestone; coupon test |
+| Req24 Admin generation | `POST /admin/coupons`; domain and HTTP tests |
+| Req25 Eligibility | `NO_ELIGIBLE_MILESTONE`; milestone boundary test |
+| Req26 One coupon per milestone | Write transaction + UNIQUE milestone; generation race |
+| Req27 Optional coupon checkout | `checkout(coupon_code=...)`; HTTP coupon test |
+| Req28 Redeem once | UNIQUE orders.coupon_code; redemption race |
+| Req29 Failed checkout preserves coupon | Stock-failure and mid-write rollback tests |
+| Req30 Concurrent coupon exclusion | Competing redemption test |
+| Req31 Deterministic discounts | Integer formula; half-up and multi-line tests |
+| Req32 Nonnegative total | Percentage bounds and SQL checks; 100% discount test |
+| Req33 Coupon semantics | README and coupon allocation decision |
+| Req34 Purchased product quantities | `report()` line aggregation; reconciliation test |
+| Req35 Gross revenue | `report()` order aggregation; reconciliation test |
+| Req36 Total discounts | `report()` order aggregation; reconciliation test |
+| Req37 Net revenue | `report()` order aggregation; reconciliation test |
+| Req38 Coupon counts | Derived from coupon/order ledger; reconciliation test |
+| Req39 Successful orders | `report()` count; reconciliation test |
+| Req40 Report reconciliation | Public admin lists + ledger comparison test |
+| Req41 Read-only reports | Explicit read snapshot; before/after database dump test |
+| Req42 API documentation | README request/status/error table, response shapes, executable demo |
+| Req43 Admin identification | All `/admin/*` routes marked administrative in README |
+| Req44 Repeatable setup | `python3 -m ecommerce`; automatic initialization and seeding |
+| Req45 No private dependencies | Python standard library and local SQLite only |
+| Req46 Focused tests | Business, rollback, persistence, rounding, HTTP tests |
+| Req47 Competing/repeated test | Barrier-released domain and real HTTP races |
+| Req48 Invariants | DECISIONS.md scope and invariants |
+| Req49 Ambiguities | Explicit choices in README and DECISIONS.md |
+| Req50 Five material decisions | Eight decision sections with context/options/choice/why/consequences |
+| Req51 Transaction/concurrency/retry | First three decisions and production evolution |
+| Req52 Money rules | Integer money decision and README |
+| Req53 Error choices | Stable error codes decision and README |
+| Req54 Implemented/deferred | Dedicated DECISIONS.md section |
+| Req55 Production evolution | PostgreSQL/locking/outbox strategy in DECISIONS.md |
+| Req56 AI account with correction | DECISIONS.md AI usage and ownership |
+| Req57 Additional two hours | Dedicated DECISIONS.md section |
+| Req58 Meaningful commits | Local implementation, validation, and documentation increments |
+| Req59 Public/access-granted repository | Pending: destination not configured; local repository exists |
+| Req60 Time/incomplete disclosure | DECISIONS.md, README publication limitation, final delivery |
+| Req61 Timebox | Initial implementation within the maximum; final elapsed estimate |
+| Req62 No private transcripts | Concise AI account only; no transcript files added |
+| Req63 Database explanation | SQLite selected, no external database server; README and decisions |
