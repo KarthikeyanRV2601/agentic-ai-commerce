@@ -65,7 +65,7 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | Req58 Meaningful commits | Local implementation, validation, and documentation increments |
 | Req59 Public/access-granted repository | Published to the supplied GitHub repository on main; remote commit verified against local HEAD; docs/SUBMISSION.md |
 | Req60 Time/incomplete disclosure | docs/TIME_SPENT.md, docs/SUBMISSION.md, DECISIONS.md, and README links |
-| Req61 Timebox | About 1 hour estimated AI-assisted active effort; estimate limitations in docs/TIME_SPENT.md |
+| Req61 Timebox | About 1 hour 10 minutes estimated AI-assisted active effort including the screenshot gallery; estimate limitations in docs/TIME_SPENT.md |
 | Req62 No private transcripts | Concise AI account only; no transcript files added |
 | Req63 Database explanation | SQLite selected, no external database server; README and decisions |
 
@@ -99,3 +99,12 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | Doc5 Separate Markdown guides | docs/API.md, RUNNING.md, BUSINESS_RULES.md, VALIDATION.md, TIME_SPENT.md, SUBMISSION.md |
 | Doc6 README navigation and verified instructions | README links to every guide; local Markdown targets checked; documented demo and curl flow executed |
 | Doc7 Repository and author identity | Supplied origin configured; commits use the requested personal email; main pushed and verified against local HEAD |
+
+## README screenshot gallery
+
+| Requirement | Implementation / evidence |
+|---|---|
+| Shot1 Primary features and flows | 24 actual browser JPEG captures under docs/screenshots; numbered walkthrough covers browsing, cart edits, normal/discounted checkout, receipts, coupons, reports, and mobile |
+| Shot2 Errors and recovery | Quantity, stock, invalid/redeemed coupon, ineligible generation, sold-out state; separate labelled catalog/post-commit 503 fixture and successful one-order retry |
+| Shot3 README and detailed guide | All captures embedded in the README gallery and docs/UI_WALKTHROUGH.md with reproduction steps and evidence boundaries |
+| Shot4 Validation and publication | JPEG signatures/dimensions and local documentation paths checked; reports reconciled; committed and pushed using the requested personal email, with remote verification in final handoff |

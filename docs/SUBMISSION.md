@@ -22,6 +22,7 @@ before sharing its link. No private service, API key, or database credentials ar
 | Business semantics and ambiguities resolved | [BUSINESS_RULES.md](BUSINESS_RULES.md) |
 | Automated business/concurrency/HTTP/client-state tests | `tests/` |
 | Observed test, UI, coupon-error, and restart results | [VALIDATION.md](VALIDATION.md) |
+| Full browser screenshot gallery, errors, mobile, and recovery flows | [UI_WALKTHROUGH.md](UI_WALKTHROUGH.md), `screenshots/` |
 | Design alternatives, trade-offs, invariants, AI account, and future work | [DECISIONS.md](../DECISIONS.md) |
 | Requirement-to-evidence mapping | [REQUIREMENTS.md](../REQUIREMENTS.md) |
 | Approximate effort and estimate limitations | [TIME_SPENT.md](TIME_SPENT.md) |
@@ -43,6 +44,7 @@ commits; no feature work was artificially split or backdated to create a mislead
 | docs: split API reference, run guide, and business rules from README | Separate evaluator/client guides |
 | docs: record validation evidence, design inputs, time, and submission handoff | Final reasoning and validation record |
 | docs: confirm successful GitHub publication | Replace the earlier connection-blocked status with verified delivery |
+| docs: add UI screenshots and feature/error walkthrough | Real browser captures, README gallery, and a repeatable local recovery demonstration |
 
 At the owner's request, unpublished commits use the supplied personal email. Re-authoring changes
 commit IDs; file contents, commit messages, ordering, and original dates are preserved. This is an
@@ -58,7 +60,7 @@ rollback, historical prices, rounding, and reporting consistency.
 Validation completed with AI assistance: **23 Python tests and 5 JavaScript tests passed**, the API
 demo and documented curl requests ran successfully, and browser flows covered cart management,
 normal/discounted checkout, invalid/redeemed coupons, milestone eligibility, stock rejection, and
-administrator reporting. Approximate active effort is **about 1 hour**, excluding unreported personal
+administrator reporting. Approximate active effort is **about 1 hour 10 minutes**, excluding unreported personal
 review time. See the validation/time documents for evidence and limitations.
 
 ## Publication status

@@ -2,6 +2,21 @@
 
 [Back to README](../README.md) · [Run instructions](RUNNING.md) · [API reference](API.md) · [Design decisions](../DECISIONS.md)
 
+## Visual walkthrough and recovery demonstration
+
+The [UI screenshot walkthrough](UI_WALKTHROUGH.md) contains 24 real browser captures of all primary
+views, shopping steps, errors, and mobile layouts. A fresh n=1/x=10 fixture was used to capture rewards
+quickly; the application's n=5/x=10 defaults are unchanged. Its three completed orders reconcile to
+14945 gross cents, 85 discount cents, and 14860 net cents; rejected requests did not add orders.
+
+The separate local-only `examples/screenshot_fault_server.py` fixture demonstrated a catalog 503
+and an ambiguous checkout response. It committed a real checkout, then replaced that success response
+with one injected 503. The browser retained its checkout intent, disabled cart/coupon edits, and
+offered Retry checkout. Retrying and reloading restored the original receipt. Follow-up API checks
+confirmed exactly one order, 1299 net cents, and 99 remaining coffee units. This is an explicit
+fault-injected HTTP demonstration, not a claim of a genuine dropped network connection or SQLite
+busy-timeout test. The normal application entry point never imports the fixture.
+
 ## Scope and result
 
 Validation date: **27 November 2026**. Environment: Python 3.14, SQLite, Node.js 22, and a real browser.
@@ -18,7 +33,7 @@ reported separately; this document records observed results rather than attribut
 | Restart persistence | Restarted the CLI against the same temporary database | Orders, revenue, coupon state, and stock retained |
 | Browser flows | Real storefront navigation and form interactions | Results below |
 | Responsive layout | Desktop and 390px-wide browser inspection | No horizontal overflow; headline and products readable |
-| Documentation integrity | Local Markdown targets/anchors checked; `git diff --check` | 61 local links/anchors resolve; whitespace check passed |
+| Documentation integrity | Local Markdown targets/anchors and screenshot assets checked; `git diff --check` | All local targets resolve; 24 JPEG screenshot signatures/dimensions checked; whitespace check passed |
 
 **Validation Anchor Used:** `python3 -m unittest discover -s tests -v`
 

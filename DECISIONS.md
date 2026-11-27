@@ -362,9 +362,10 @@ evidence and user-visible price drift before adding more features.
 
 ## Time spent and validation summary
 
-Approximate active effort is **about 1 hour of AI-assisted work**: initial backend/testing (~15 minutes),
+Approximate active effort is **about 1 hour 10 minutes of AI-assisted work**: initial backend/testing (~15 minutes),
 frontend/browser verification (~20 minutes), relevant hero revision (~5 minutes), and documentation,
-validation rerun, and submission preparation (~15 minutes), or roughly 55 minutes total. These are rounded session estimates, not
+validation rerun, and submission preparation (~15 minutes), plus screenshots/recovery demonstrations
+and the README walkthrough (~15 minutes), or roughly 70 minutes total. These are rounded session estimates, not
 an independently tracked personal timesheet; see [TIME_SPENT.md](docs/TIME_SPENT.md).
 
 The current validation record contains **23 passing Python tests and 5 passing JavaScript tests**, plus

@@ -2,7 +2,7 @@
 
 [Back to README](../README.md) · [Validation record](VALIDATION.md) · [Submission notes](SUBMISSION.md)
 
-**Approximate total: about 1 hour (roughly 55 minutes) of AI-assisted implementation, validation, and documentation.**
+**Approximate total: about 1 hour 10 minutes (roughly 70 minutes) of AI-assisted implementation, validation, and documentation.**
 
 | Work area | Approximate active effort |
 |---|---:|
@@ -10,7 +10,8 @@
 | Storefront, cart/admin interface, browser-flow checks, and supporting tests | 20 minutes |
 | Relevant coffee-and-tea hero image and responsive verification | 5 minutes |
 | Separate documentation, validation rerun, Git/email preparation, and submission packaging | 15 minutes |
-| **Total estimate** | **55 minutes** |
+| Browser screenshots, feature/error walkthrough, recovery demonstration, and README gallery | 15 minutes |
+| **Total estimate** | **70 minutes** |
 
 These are rounded engineering-session estimates, based on the implementation notes and this
 documentation/verification pass; there was no stopwatch or formal time tracker. Conversation gaps

@@ -79,6 +79,9 @@ are intentionally deferred. SQLite databases/WAL files are ignored by Git and ar
 
 ## Browser flow
 
+See the [24-image UI walkthrough](UI_WALKTHROUGH.md) for screenshots of these flows, validation errors,
+mobile layouts, and the separately labelled reconnect/retry fault demonstration.
+
 1. **Products:** search by product name/ID or filter the collection. Add available products to the cart.
 2. **Your cart:** increment/decrement or type a whole quantity; remove an item; enter an optional coupon.
 3. **Place order:** review the confirmed order, exact discount, and total returned by the server.
