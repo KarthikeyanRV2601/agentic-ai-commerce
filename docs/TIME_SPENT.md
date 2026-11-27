@@ -1,0 +1,27 @@
+# Approximate time spent
+
+[Back to README](../README.md) · [Validation record](VALIDATION.md) · [Submission notes](SUBMISSION.md)
+
+**Approximate total: about 1 hour (roughly 55 minutes) of AI-assisted implementation, validation, and documentation.**
+
+| Work area | Approximate active effort |
+|---|---:|
+| Requirement review, backend/SQLite implementation, and initial tests | 15 minutes |
+| Storefront, cart/admin interface, browser-flow checks, and supporting tests | 20 minutes |
+| Relevant coffee-and-tea hero image and responsive verification | 5 minutes |
+| Separate documentation, validation rerun, Git/email preparation, and submission packaging | 15 minutes |
+| **Total estimate** | **55 minutes** |
+
+These are rounded engineering-session estimates, based on the implementation notes and this
+documentation/verification pass; there was no stopwatch or formal time tracker. Conversation gaps
+and idle time between sessions are not counted as active development. Git timestamps show sequence
+and wall-clock dates, not a reliable measure of active work.
+
+The work used Codex for drafting code, tests, documentation, and browser interactions, plus built-in
+image generation for the local hero asset. The estimate is not a claim of an hour of unaided manual
+coding. Independent personal review time has not been supplied and is excluded; add any actual
+additional review time before submitting a personal time-spent statement.
+
+The estimated effort is within the assignment's 4–6 hour maximum. Deferred production concerns and
+the next two hours of work are described in [DECISIONS.md](../DECISIONS.md). Actual validation evidence
+is in [VALIDATION.md](VALIDATION.md).

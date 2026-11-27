@@ -1,5 +1,37 @@
 # Engineering decisions
 
+[Back to README](README.md) · [API reference](docs/API.md) · [Run instructions](docs/RUNNING.md) · [Validation evidence](docs/VALIDATION.md) · [Time spent](docs/TIME_SPENT.md)
+
+## Product inputs and engineering review priorities
+
+The assignment supplied the required cart, order, inventory, reward, reporting, testing, and delivery
+behavior. Subsequent user direction was to review requirements first, implement the application,
+explain whether a database was necessary, add a simple frontend based on a supplied visual reference,
+replace the initial warehouse hero with store-relevant imagery, and prepare separate linked documents
+and meaningful commits for the supplied GitHub repository.
+
+The reference was a light operations dashboard with a persistent sidebar, wide image banner, restrained
+controls, and bordered cards. Its layout informed this application's visual structure. Its solar-store
+domain, sample customers, and shipping/status workflow were not functional requirements for this app.
+The implemented views instead reflect the actual backend: Products, Cart/receipt, Admin report, and
+Coupons. The hero was redirected to coffee, tea, and brewing products at the user's request. Asset
+generation and its exact prompt are recorded in [ASSETS.md](ecommerce/static/ASSETS.md).
+
+The following senior-engineering review concerns explain the implemented choices. They are recorded
+as design rationale rather than attributed as unrecorded quotations or approvals from the user.
+
+| Review concern | Selected response | Enforcement/evidence |
+|---|---|---|
+| A timeout is not proof that checkout failed | Durable idempotency, checked before cart/coupon status | `checkout_requests`; simultaneous/restart replay tests |
+| Stock, orders, and coupon effects must agree | One transaction; no external payment call inside it | `Database.transaction(write=True)`; partial-write rollback test |
+| In-process locks do not coordinate independent processes | SQLite owns the shared-file write boundary | `BEGIN IMMEDIATE`, per-operation connections, independent-instance test |
+| Cart quotes can become stale | Revalidate at checkout; preserve immutable order snapshots | Price/stock drift tests; documented quote acknowledgement limitation |
+| Rewards must survive missed generation opportunities | Oldest eligible unrewarded milestone, allocated once | Coupon generation race/backlog tests; unique milestone constraint |
+| Money/report totals must reconcile | Integer cents, one rounding boundary, ledger-derived reports | Rounding and database non-mutation/reconciliation tests |
+| The frontend must retain checkout intent | Persist key/cart/coupon before sending; lock uncertain edits | Client-state tests and stored-cart/receipt browser checks |
+| A reviewer should run the app without infrastructure setup | Standard-library server, local SQLite, local assets | CLI demo, curl examples, zero package-install steps |
+| Evidence is stronger than superficial endpoint coverage | Competing HTTP/domain operations and injected failures | [VALIDATION.md](docs/VALIDATION.md) with explicit untested cases |
+
 ## Scope and invariants
 
 The assignment prioritizes correctness under retries and overlapping requests. Implemented: a
@@ -27,6 +59,28 @@ Database CHECK/UNIQUE constraints defend inventory, monetary relationships, one 
 one order per coupon, one coupon per milestone, and unique checkout keys. The tests deliberately
 compete for these resources instead of only checking one happy path. See [REQUIREMENTS.md](REQUIREMENTS.md)
 for the mapping to the assignment requirements.
+
+## Layers and transaction boundary
+
+`ecommerce/http.py` validates HTTP framing/JSON and maps domain errors to responses. `service.py`
+owns business operations. `db.py` owns connection/transaction lifetime, while `schema.sql` provides
+foreign keys and defensive CHECK/UNIQUE constraints. The browser is an API client and never finalizes
+stock, discounts, or rewards by itself.
+
+The checkout sequence is:
+
+1. Validate request fields and the idempotency-key format.
+2. Acquire SQLite's write reservation with `BEGIN IMMEDIATE` before reading mutable checkout state.
+3. Look up the key: replay an existing matching order or reject a fingerprint conflict.
+4. Validate an open, nonempty cart, current stock, and the optional available coupon.
+5. Calculate integer totals and write the order, item snapshots, conditional stock deductions, cart
+   closure, and retry record. The order's unique coupon reference is the redemption record.
+6. Commit everything together, or roll back every effect on failure.
+7. Return the historical order. If the response is lost after commit, the original key retrieves it.
+
+SQL constraints are a defense against invalid rows and duplicates; milestone eligibility and the
+multi-table workflow still rely on the service transaction. Future mutation endpoints must preserve
+that boundary. Read-only reporting uses one explicit snapshot rather than independent metric reads.
 
 ## Decision: SQLite with explicit transactions
 
@@ -271,8 +325,9 @@ administration, quote acknowledgement, coupon expiry/customer ownership/stacking
 migrations, pagination, idempotency expiry, rate limiting, a production HTTP server, metrics, and
 multi-host deployment. None is needed to demonstrate the required core invariants.
 
-Repository publication remains a submission step until an access-granted destination is supplied;
-the workspace had no Git remote. Local meaningful commits are included.
+Repository publication remains unverified. The supplied destination is configured as origin, but GitHub HTTPS and SSH connections timed out
+from this environment. Local meaningful commits are included. See [SUBMISSION.md](docs/SUBMISSION.md)
+for the destination, delivery checks, and incomplete-publication disclosure.
 
 ## AI usage and ownership
 
@@ -280,10 +335,17 @@ Codex assisted with requirement extraction, architecture, implementation, docume
 generation. The work was validated by running the actual automated tests, including concurrent HTTP
 requests and an injected mid-checkout SQL failure. No private AI transcripts are included.
 
+User direction established the assignment scope, reference layout, frontend capabilities, relevant
+hero subject, repository destination, commit identity, and requested documentation structure. Codex
+filled in the implementation details and alternatives recorded here. The coffee-and-tea hero was
+created with built-in image generation and stored locally; no external stock-photo dependency was added.
+
 A concrete correction to generated output: the first HTTP test fixture shared one database/server
 across all test methods. Although the suite passed, the design made tests vulnerable to order-dependent
 state. It was changed to create a fresh temporary database and server for each test before final
-validation. Another explicit design choice was to require durable SQLite transactions rather than
+validation. A second material redirection was the initial warehouse illustration: it matched the
+reference layout but did not communicate the product catalog, so the user's feedback redirected it
+to a coffee-and-tea lifestyle image. Another explicit design choice was to require durable SQLite transactions rather than
 depend on an in-process lock, which would not preserve replay on restart or coordinate processes.
 
 The submitter should read the transaction boundary, reproduce the concurrency tests, and understand
@@ -298,24 +360,14 @@ and retry invariants after restart. Next add explicit quote-version confirmation
 production HTTP adapter, followed by schema migration/version checks. These address stronger failure
 evidence and user-visible price drift before adding more features.
 
-## Time spent
+## Time spent and validation summary
 
-Approximately **15 minutes** for the initial AI-assisted implementation, documentation, and validation
-session on 27 November 2026, including the initial review of the workspace. This is elapsed tool-assisted
-work, not a claim of multi-hour manual development. Additional human review and submission time should
-be added by the submitter. The implementation stayed within the assignment's 4–6 hour maximum.
+Approximate active effort is **about 1 hour of AI-assisted work**: initial backend/testing (~15 minutes),
+frontend/browser verification (~20 minutes), relevant hero revision (~5 minutes), and documentation,
+validation rerun, and submission preparation (~15 minutes), or roughly 55 minutes total. These are rounded session estimates, not
+an independently tracked personal timesheet; see [TIME_SPENT.md](docs/TIME_SPENT.md).
 
-Final validation in this session: `python3 -m unittest discover -s tests -v` passed all **22 tests**;
-`python3 -m compileall -q ecommerce tests examples` and `git diff --check` passed. The CLI was started
-with a temporary database, `examples/demo.py` completed successfully, and a restart retained six orders
-with 7,794 gross cents, 130 discount cents, 7,664 net cents, and one redeemed coupon.
-
-The subsequent requested frontend took approximately **20 additional minutes** of AI-assisted
-implementation, documentation, and browser verification. Updated validation includes **23 Python
-tests and 5 JavaScript tests**. An isolated preview database used `n=1` to exercise milestone generation
-quickly; the application's default remains `n=5`. A real browser verified product search, quantity
-changes/removal, cart persistence, invalid-coupon correction, successful and discounted checkout,
-receipt restoration, and reporting. Those two preview orders reconciled to 3,447 gross cents,
-85 discount cents, and 3,362 net cents. A 390px layout check showed no horizontal overflow, and the
-browser console reported no errors. The reference image was used as visual guidance, not as a source
-of functional requirements or executable instructions.
+The current validation record contains **23 passing Python tests and 5 passing JavaScript tests**, plus
+real browser shopping/coupon-error/stock-error checks, the executed API demo/curl guide, and CLI restart
+persistence. Exact scenarios, observed totals, and the difference between implemented and fault-injected
+error paths are recorded in [VALIDATION.md](docs/VALIDATION.md). Independent human sign-off is not implied.

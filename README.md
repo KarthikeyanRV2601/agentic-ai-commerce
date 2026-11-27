@@ -27,6 +27,9 @@ Default rewards: every fifth successful order makes a 10% coupon eligible for ad
 | [HTTP API reference](docs/API.md) | Endpoints, request/response shapes, statuses, errors, checkout keys, executable requests |
 | [Business rules](docs/BUSINESS_RULES.md) | Price/stock changes, cart semantics, coupon milestones, retry behavior, rounding |
 | [Design decisions](DECISIONS.md) | Invariants, alternatives, trade-offs, transactions, concurrency, production evolution, AI usage |
+| [Validation record](docs/VALIDATION.md) | Actual automated results, UI flows, coupon/stock errors, restart evidence, and untested boundaries |
+| [Approximate time spent](docs/TIME_SPENT.md) | Rounded effort by work area and AI-assistance/personal-review distinction |
+| [Submission and handoff](docs/SUBMISSION.md) | Deliverables, meaningful commit increments, limitations, repository access, and publication status |
 | [Requirement coverage](REQUIREMENTS.md) | Assignment requirements mapped to code and validation evidence |
 | [Hero image provenance](ecommerce/static/ASSETS.md) | Local image asset, generation method, and prompt |
 
@@ -51,6 +54,13 @@ node --test tests/checkout_state.test.mjs
 Node.js 18+ is optional and needed only for the JavaScript tests. With a default-configured server
 running, `python3 examples/demo.py` exercises orders, milestone generation, discounted checkout, and replay.
 
+Latest recorded validation: **23 Python tests + 5 JavaScript tests passed**, plus real browser checks
+for shopping, coupon errors, stock rejection, checkout/receipt recovery, and reporting. See the
+[validation record](docs/VALIDATION.md) for the exact scenarios and coverage limits.
+
+Approximate active effort: **about 1 hour of AI-assisted work**, excluding unreported independent
+personal review time. See [time spent](docs/TIME_SPENT.md) and the [AI usage account](DECISIONS.md#ai-usage-and-ownership).
+
 ## Source layout
 
 - `ecommerce/db.py`, `schema.sql`: initialization, seed data, connections, constraints.
@@ -61,3 +71,5 @@ running, `python3 examples/demo.py` exercises orders, milestone generation, disc
 - `examples/demo.py`: executable end-to-end API example.
 
 The submission repository is [KarthikeyanRV2601/the-daily-supply](https://github.com/KarthikeyanRV2601/the-daily-supply).
+The current environment could not reach GitHub for publication verification; see
+[submission status and publishing instructions](docs/SUBMISSION.md#intentional-limitations-and-incomplete-work).

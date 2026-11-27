@@ -23,7 +23,7 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | Req16 No overselling | Immediate writer transaction + conditional deduction; stock races |
 | Req17 Historical order | `order_items` snapshots; product-change test |
 | Req18 Exact money | Integer cents and half-up order rounding; rounding tests |
-| Req19 Useful errors | `APIError`, HTTP envelope; validation/conflict tests; README |
+| Req19 Useful errors | `APIError`, HTTP envelope; validation/conflict tests; docs/API.md and docs/VALIDATION.md |
 | Req20 Payment choice | Atomic checkout represents success; documented alternatives |
 | Req21 Retrieve order | `get_order()`; HTTP lifecycle and demo |
 | Req22 Configure n/x | CLI + persisted settings; configuration validation test |
@@ -37,7 +37,7 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | Req30 Concurrent coupon exclusion | Competing redemption test |
 | Req31 Deterministic discounts | Integer formula; half-up and multi-line tests |
 | Req32 Nonnegative total | Percentage bounds and SQL checks; 100% discount test |
-| Req33 Coupon semantics | README and coupon allocation decision |
+| Req33 Coupon semantics | docs/BUSINESS_RULES.md and coupon allocation decision |
 | Req34 Purchased product quantities | `report()` line aggregation; reconciliation test |
 | Req35 Gross revenue | `report()` order aggregation; reconciliation test |
 | Req36 Total discounts | `report()` order aggregation; reconciliation test |
@@ -46,26 +46,26 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | Req39 Successful orders | `report()` count; reconciliation test |
 | Req40 Report reconciliation | Public admin lists + ledger comparison test |
 | Req41 Read-only reports | Explicit read snapshot; before/after database dump test |
-| Req42 API documentation | README request/status/error table, response shapes, executable demo |
-| Req43 Admin identification | All `/admin/*` routes marked administrative in README |
-| Req44 Repeatable setup | `python3 -m ecommerce`; automatic initialization and seeding |
+| Req42 API documentation | docs/API.md request/status/error table, response shapes, executed curl guide and demo |
+| Req43 Admin identification | All `/admin/*` routes marked administrative in README and docs/API.md |
+| Req44 Repeatable setup | docs/RUNNING.md; `python3 -m ecommerce`; automatic initialization and seeding |
 | Req45 No private dependencies | Python standard library and local SQLite only |
 | Req46 Focused tests | Business, rollback, persistence, rounding, HTTP tests |
 | Req47 Competing/repeated test | Barrier-released domain and real HTTP races |
 | Req48 Invariants | DECISIONS.md scope and invariants |
-| Req49 Ambiguities | Explicit choices in README and DECISIONS.md |
+| Req49 Ambiguities | Explicit choices in docs/BUSINESS_RULES.md and DECISIONS.md |
 | Req50 Five material decisions | Nine decision sections with context/options/choice/why/consequences |
 | Req51 Transaction/concurrency/retry | First three decisions and production evolution |
 | Req52 Money rules | Integer money decision and README |
-| Req53 Error choices | Stable error codes decision and README |
+| Req53 Error choices | Stable error codes decision, docs/API.md, and coverage boundaries in docs/VALIDATION.md |
 | Req54 Implemented/deferred | Dedicated DECISIONS.md section |
 | Req55 Production evolution | PostgreSQL/locking/outbox strategy in DECISIONS.md |
 | Req56 AI account with correction | DECISIONS.md AI usage and ownership |
 | Req57 Additional two hours | Dedicated DECISIONS.md section |
 | Req58 Meaningful commits | Local implementation, validation, and documentation increments |
-| Req59 Public/access-granted repository | Pending: destination not configured; local repository exists |
-| Req60 Time/incomplete disclosure | DECISIONS.md, README publication limitation, final delivery |
-| Req61 Timebox | Initial implementation within the maximum; final elapsed estimate |
+| Req59 Public/access-granted repository | Origin configured to supplied GitHub repository; publication unverified because GitHub connections timed out; docs/SUBMISSION.md |
+| Req60 Time/incomplete disclosure | docs/TIME_SPENT.md, docs/SUBMISSION.md, DECISIONS.md, and README links |
+| Req61 Timebox | About 1 hour estimated AI-assisted active effort; estimate limitations in docs/TIME_SPENT.md |
 | Req62 No private transcripts | Concise AI account only; no transcript files added |
 | Req63 Database explanation | SQLite selected, no external database server; README and decisions |
 
@@ -77,7 +77,7 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | UI2 Cart management | Add, quantity controls, absolute quantity input, remove, reload persistence; browser walkthrough |
 | UI3 Coupon checkout and safe retry | Coupon input, persisted intent, retry lock, immutable receipt; 5 JavaScript tests and browser checkout validation |
 | UI4 Administrator report | Revenue/discount/order metrics, purchased quantities, coupon counts, refresh; browser reconciliation |
-| UI5 Reference style | Pale sidebar, wide warehouse banner, restrained colors, bordered cards; desktop visual inspection |
+| UI5 Reference style | Pale sidebar, wide banner with relevant product photography, restrained colors, bordered cards; desktop visual inspection |
 | UI6 Integration and validation | Same-origin allowlisted static serving; 23 Python tests, 5 JavaScript tests, real browser walkthrough and 390px bounds check |
 
 ## Hero image revision
@@ -87,3 +87,15 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | Hero1 Relevant imagery | Local generated coffee, tea, mug, filter, and kettle photograph; provenance in `ecommerce/static/ASSETS.md` |
 | Hero2 Layout and responsive readability | Existing hero dimensions preserved; directional overlay and mobile focal point; desktop and 390px visual checks |
 | Hero3 Application validation | Updated JPEG MIME/signature/HEAD asset check; all 23 Python tests pass; no browser console errors or mobile overflow |
+
+## Submission documentation revision
+
+| Requirement | Implementation / evidence |
+|---|---|
+| Doc1 Meaningful increments | Existing logical increments preserved; API/run-guide split and validation/design/submission documentation have separate commits |
+| Doc2 Approximate time | docs/TIME_SPENT.md; estimated active AI-assisted work, with unreported personal review excluded |
+| Doc3 Validation evidence | docs/VALIDATION.md; current automated results, actual UI/coupon/stock checks, and explicit coverage limits |
+| Doc4 Design record and mockup inputs | DECISIONS.md; confirmed user inputs, review rationale, nine structured decisions, AI corrections, deferrals, and production evolution |
+| Doc5 Separate Markdown guides | docs/API.md, RUNNING.md, BUSINESS_RULES.md, VALIDATION.md, TIME_SPENT.md, SUBMISSION.md |
+| Doc6 README navigation and verified instructions | README links to every guide; local Markdown targets checked; documented demo and curl flow executed |
+| Doc7 Repository and author identity | Supplied origin configured; personal author email applied to unpublished commits; push verification remains blocked by network reachability |
