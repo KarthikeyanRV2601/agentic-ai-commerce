@@ -254,7 +254,8 @@ parser itself may use its built-in error response. Chunked request bodies are un
 - `ecommerce/db.py`, `schema.sql`: initialization, seed data, transactional connection boundaries, constraints.
 - `ecommerce/service.py`: carts, checkout, coupons, and reports.
 - `ecommerce/http.py`, `__main__.py`: HTTP mapping and CLI.
-- `ecommerce/static/`: responsive storefront, checkout state handling, and local SVG illustrations.
+- `ecommerce/static/`: responsive storefront, checkout state handling, local hero photograph, and SVG icons.
+  Image provenance and the generation prompt are recorded in `ecommerce/static/ASSETS.md`.
 - `tests/`: business-rule, rollback, concurrency, persistence, and HTTP tests.
 - `examples/demo.py`: executable API example.
 - `DECISIONS.md`: design reasoning and limitations.

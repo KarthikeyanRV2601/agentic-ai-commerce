@@ -246,7 +246,7 @@ The supplied reference calls for a restrained sidebar layout, wide banner, and b
 small browser JavaScript modules served by the existing Python process.
 
 **Choice:** A local, same-origin frontend with Products, Cart, Admin report, and Coupons views. A pale
-sidebar, wide local SVG warehouse illustration, muted olive accents, and simple bordered cards follow
+sidebar, wide local coffee-and-tea lifestyle photograph, muted olive accents, and simple bordered cards follow
 the reference's visual direction. All assets are self-contained. The server exposes only allowlisted
 static paths and sets correct MIME types, nosniff, and a same-origin content security policy.
 

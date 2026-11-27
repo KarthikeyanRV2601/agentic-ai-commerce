@@ -20,6 +20,7 @@ STATIC_ROUTES = {
     "/assets/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/assets/checkout-state.mjs": ("checkout-state.mjs", "text/javascript; charset=utf-8"),
     "/assets/warehouse.svg": ("warehouse.svg", "image/svg+xml"),
+    "/assets/daily-ritual.jpg": ("daily-ritual.jpg", "image/jpeg"),
 }
 
 

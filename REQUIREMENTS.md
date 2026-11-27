@@ -79,3 +79,11 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | UI4 Administrator report | Revenue/discount/order metrics, purchased quantities, coupon counts, refresh; browser reconciliation |
 | UI5 Reference style | Pale sidebar, wide warehouse banner, restrained colors, bordered cards; desktop visual inspection |
 | UI6 Integration and validation | Same-origin allowlisted static serving; 23 Python tests, 5 JavaScript tests, real browser walkthrough and 390px bounds check |
+
+## Hero image revision
+
+| Requirement | Implementation / evidence |
+|---|---|
+| Hero1 Relevant imagery | Local generated coffee, tea, mug, filter, and kettle photograph; provenance in `ecommerce/static/ASSETS.md` |
+| Hero2 Layout and responsive readability | Existing hero dimensions preserved; directional overlay and mobile focal point; desktop and 390px visual checks |
+| Hero3 Application validation | Updated JPEG MIME/signature/HEAD asset check; all 23 Python tests pass; no browser console errors or mobile overflow |

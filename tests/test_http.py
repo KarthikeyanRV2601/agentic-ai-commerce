@@ -112,6 +112,7 @@ class HTTPTests(unittest.TestCase):
             ("/assets/styles.css", "text/css", b".app-shell"),
             ("/assets/checkout-state.mjs", "text/javascript", b"shouldRetainCheckout"),
             ("/assets/warehouse.svg", "image/svg+xml", b"<svg"),
+            ("/assets/daily-ritual.jpg", "image/jpeg", b"\xff\xd8\xff"),
         ):
             with self.subTest(path=path):
                 connection = HTTPConnection("127.0.0.1", self.server.server_port, timeout=10)
