@@ -12,6 +12,7 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+# Keep stable client error codes separate from human-readable messages.
 class APIError(Exception):
     def __init__(self, status, code, message, details=None):
         super().__init__(message)
@@ -22,6 +23,7 @@ class APIError(Exception):
 
 
 def quantity_value(value):
+    # bool is an int subclass in Python; JSON true must not become a quantity of one.
     if type(value) is not int or not 1 <= value <= 1000000:
         raise APIError(400, "INVALID_QUANTITY", "quantity must be an integer from 1 to 1000000")
     return value
@@ -56,6 +58,7 @@ class Store:
     def _cart_view(connection, cart_id):
         cart = dict(Store._cart(connection, cart_id))
         order = connection.execute("SELECT id FROM orders WHERE cart_id = ?", (cart_id,)).fetchone()
+        # Carts quote the current catalog. Closed carts link to the authoritative historical order.
         items = [dict(row) for row in connection.execute(
             "SELECT p.id AS product_id, p.name, p.unit_price_cents, p.inventory AS available_inventory, "
             "ci.quantity, p.unit_price_cents * ci.quantity AS line_total_cents "
@@ -91,8 +94,10 @@ class Store:
             ).fetchone()
             if not add and existing is None:
                 raise APIError(404, "ITEM_NOT_FOUND", "Product is not in this cart")
+            # POST adds to the existing quantity; PUT replaces it with an absolute quantity.
             target = quantity + (existing["quantity"] if add and existing else 0)
             quantity_value(target)
+            # This is an availability check, not a reservation; checkout must check stock again.
             if target > product["inventory"]:
                 raise APIError(409, "INSUFFICIENT_STOCK", "Requested quantity exceeds current inventory",
                                {"product_id": product_id, "available": product["inventory"]})
@@ -116,6 +121,7 @@ class Store:
         order = connection.execute("SELECT * FROM orders WHERE id = ?", (order_id,)).fetchone()
         if order is None:
             raise APIError(404, "ORDER_NOT_FOUND", "Order does not exist")
+        # Read stored purchase snapshots so later catalog edits cannot change a receipt or replay.
         return {**dict(order), "items": [dict(row) for row in connection.execute(
             "SELECT product_id, product_name, unit_price_cents, quantity, line_total_cents "
             "FROM order_items WHERE order_id = ? ORDER BY product_id", (order_id,)
@@ -131,14 +137,18 @@ class Store:
                            "Idempotency-Key is required: 1-128 ASCII letters, digits, '.', '_', ':', or '-'")
         if coupon_code is not None:
             identifier(coupon_code, "coupon_code")
+        # Bind a successful key to the requested cart/coupon, independent of later catalog changes.
         fingerprint = hashlib.sha256(json.dumps(
             {"cart_id": cart_id, "coupon_code": coupon_code}, sort_keys=True
         ).encode()).hexdigest()
+        # Acquire SQLite's writer reservation before reading any mutable checkout state.
         with self.db.transaction(write=True) as connection:
+            # Replay comes first: a successful retry already has a closed cart and possibly a used coupon.
             previous = connection.execute(
                 "SELECT * FROM checkout_requests WHERE idempotency_key = ?", (idempotency_key,)
             ).fetchone()
             if previous:
+                # The key already exists; a different fingerprint means conflicting request contents.
                 if previous["request_fingerprint"] != fingerprint:
                     raise APIError(409, "IDEMPOTENCY_CONFLICT", "Key was already used with a different checkout")
                 return self._order_view(connection, previous["order_id"]), True
@@ -149,6 +159,7 @@ class Store:
             ).fetchall()
             if not items:
                 raise APIError(409, "EMPTY_CART", "Cannot check out an empty cart")
+            # Validate the entire cart against current stock before starting checkout writes.
             for item in items:
                 if item["quantity"] > item["inventory"]:
                     raise APIError(409, "INSUFFICIENT_STOCK", "Inventory changed; adjust the cart and retry",
@@ -158,12 +169,15 @@ class Store:
                 coupon = connection.execute("SELECT * FROM coupons WHERE code = ?", (coupon_code,)).fetchone()
                 if coupon is None:
                     raise APIError(404, "COUPON_NOT_FOUND", "Coupon does not exist")
+                # Redemption is an order's coupon reference; UNIQUE orders.coupon_code is the backstop.
                 if connection.execute("SELECT 1 FROM orders WHERE coupon_code = ?", (coupon_code,)).fetchone():
                     raise APIError(409, "COUPON_ALREADY_REDEEMED", "Coupon has already been redeemed")
                 percent = coupon["discount_percent"]
+            # Calculate in integer cents; apply one discount to the summed order subtotal.
             gross = sum(item["unit_price_cents"] * item["quantity"] for item in items)
             discount = (gross * percent + 50) // 100  # Round half up once on the order total.
             order_id = str(uuid.uuid4())
+            # The coupon reference becomes a successful redemption only when this transaction commits.
             connection.execute(
                 "INSERT INTO orders VALUES (?, ?, 'USD', ?, ?, ?, ?, ?, ?)",
                 (order_id, cart_id, gross, discount, gross - discount, coupon_code, percent, now()),
@@ -176,16 +190,20 @@ class Store:
                 )
                 if updated.rowcount != 1:
                     raise APIError(409, "INSUFFICIENT_STOCK", "Inventory changed; retry checkout")
+                # Snapshot the purchased name, price, and quantity rather than joining the live catalog later.
                 connection.execute("INSERT INTO order_items VALUES (?, ?, ?, ?, ?, ?)",
                                    (order_id, item["id"], item["name"], item["unit_price_cents"],
                                     item["quantity"], item["unit_price_cents"] * item["quantity"]))
             connection.execute("UPDATE carts SET status = 'checked_out' WHERE id = ?", (cart_id,))
+            # Commit the replay record with every checkout effect, making a lost response safe to retry.
+            # Failed transactions roll this row back too, leaving their keys available for corrected requests.
             connection.execute("INSERT INTO checkout_requests VALUES (?, ?, ?)",
                                (idempotency_key, fingerprint, order_id))
             return self._order_view(connection, order_id), False
 
     @staticmethod
     def _coupon_view(connection, code):
+        # Derive availability from the order relationship instead of maintaining a second redemption flag.
         return dict(connection.execute(
             "SELECT c.*, CASE WHEN o.id IS NULL THEN 'available' ELSE 'redeemed' END AS status, "
             "o.id AS redeemed_order_id FROM coupons c LEFT JOIN orders o ON o.coupon_code = c.code "
@@ -195,8 +213,10 @@ class Store:
     def generate_coupon(self):
         with self.db.transaction(write=True) as connection:
             settings = connection.execute("SELECT * FROM settings WHERE id = 1").fetchone()
+            # Orders exist only for committed checkouts; failures and successful replays add no rows.
             count = connection.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
-            # Milestones cannot have gaps: only this operation inserts the next milestone.
+            # Allocate the oldest unrewarded milestone, including backlogged rewards.
+            # Counting coupons assumes they are retained; no coupon-deletion operation exists.
             generated = connection.execute("SELECT COUNT(*) FROM coupons").fetchone()[0]
             milestone = (generated + 1) * settings["milestone_interval"]
             if count < milestone:
@@ -218,6 +238,7 @@ class Store:
                                connection.execute("SELECT id FROM orders ORDER BY created_at, id").fetchall()]}
 
     def report(self):
+        # All aggregates share one read snapshot; reporting never allocates coupons or updates counters.
         with self.db.transaction() as connection:
             totals = dict(connection.execute(
                 "SELECT COUNT(*) AS successful_orders, COALESCE(SUM(gross_cents), 0) AS gross_revenue_cents, "
