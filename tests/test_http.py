@@ -113,6 +113,8 @@ class HTTPTests(unittest.TestCase):
             ("/assets/checkout-state.mjs", "text/javascript", b"shouldRetainCheckout"),
             ("/assets/warehouse.svg", "image/svg+xml", b"<svg"),
             ("/assets/daily-ritual.jpg", "image/jpeg", b"\xff\xd8\xff"),
+            *((f"/assets/products/{product}.jpg", "image/jpeg", b"\xff\xd8\xff")
+              for product in ("coffee", "tea", "mug", "filter", "kettle")),
         ):
             with self.subTest(path=path):
                 connection = HTTPConnection("127.0.0.1", self.server.server_port, timeout=10)

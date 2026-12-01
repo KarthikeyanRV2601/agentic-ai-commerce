@@ -9,7 +9,7 @@ from .service import Store
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Transactional ecommerce JSON API")
+    parser = argparse.ArgumentParser(description="Offline shopping chat and transactional ecommerce demo")
     parser.add_argument("--db", default="data/store.sqlite3")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)

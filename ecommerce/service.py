@@ -131,7 +131,43 @@ class Store:
         with self.db.transaction() as connection:
             return self._order_view(connection, order_id)
 
-    def checkout(self, cart_id, idempotency_key, coupon_code=None):
+    @staticmethod
+    def _checkout_quote(connection, cart_id, coupon_code=None):
+        """Validate a current quote without reserving stock or consuming a coupon."""
+        Store._cart(connection, cart_id, require_open=True)
+        items = connection.execute(
+            "SELECT p.*, ci.quantity FROM cart_items ci JOIN products p ON p.id = ci.product_id "
+            "WHERE ci.cart_id = ? ORDER BY p.id", (cart_id,)
+        ).fetchall()
+        if not items:
+            raise APIError(409, "EMPTY_CART", "Add an item before checking out")
+        for item in items:
+            if item["quantity"] > item["inventory"]:
+                raise APIError(409, "INSUFFICIENT_STOCK", "Inventory changed; adjust the cart and retry",
+                               {"product_id": item["id"], "available": item["inventory"]})
+        percent = 0
+        if coupon_code is not None:
+            identifier(coupon_code, "coupon_code")
+            coupon = connection.execute("SELECT * FROM coupons WHERE code = ?", (coupon_code,)).fetchone()
+            if coupon is None:
+                raise APIError(404, "COUPON_NOT_FOUND", "Coupon does not exist")
+            # Applying a code is a preview. The UNIQUE order reference enforces redemption at commit.
+            if connection.execute("SELECT 1 FROM orders WHERE coupon_code = ?", (coupon_code,)).fetchone():
+                raise APIError(409, "COUPON_ALREADY_REDEEMED", "Coupon has already been redeemed")
+            percent = coupon["discount_percent"]
+        gross = sum(item["unit_price_cents"] * item["quantity"] for item in items)
+        discount = (gross * percent + 50) // 100  # Integer cents; round half up once on the order total.
+        return {"currency": "USD", "coupon_code": coupon_code, "discount_percent": percent,
+                "gross_cents": gross, "discount_cents": discount, "net_cents": gross - discount,
+                "items": [{"product_id": item["id"], "product_name": item["name"],
+                           "unit_price_cents": item["unit_price_cents"], "quantity": item["quantity"],
+                           "line_total_cents": item["unit_price_cents"] * item["quantity"]} for item in items]}
+
+    def quote_checkout(self, cart_id, coupon_code=None):
+        with self.db.transaction() as connection:
+            return self._checkout_quote(connection, cart_id, coupon_code)
+
+    def checkout(self, cart_id, idempotency_key, coupon_code=None, *, expected_quote=None):
         if not isinstance(idempotency_key, str) or not re.fullmatch(r"[A-Za-z0-9._:-]{1,128}", idempotency_key):
             raise APIError(400, "INVALID_IDEMPOTENCY_KEY",
                            "Idempotency-Key is required: 1-128 ASCII letters, digits, '.', '_', ':', or '-'")
@@ -152,30 +188,12 @@ class Store:
                 if previous["request_fingerprint"] != fingerprint:
                     raise APIError(409, "IDEMPOTENCY_CONFLICT", "Key was already used with a different checkout")
                 return self._order_view(connection, previous["order_id"]), True
-            self._cart(connection, cart_id, require_open=True)
-            items = connection.execute(
-                "SELECT p.*, ci.quantity FROM cart_items ci JOIN products p ON p.id = ci.product_id "
-                "WHERE ci.cart_id = ? ORDER BY p.id", (cart_id,)
-            ).fetchall()
-            if not items:
-                raise APIError(409, "EMPTY_CART", "Cannot check out an empty cart")
-            # Validate the entire cart against current stock before starting checkout writes.
-            for item in items:
-                if item["quantity"] > item["inventory"]:
-                    raise APIError(409, "INSUFFICIENT_STOCK", "Inventory changed; adjust the cart and retry",
-                                   {"product_id": item["id"], "available": item["inventory"]})
-            percent = 0
-            if coupon_code is not None:
-                coupon = connection.execute("SELECT * FROM coupons WHERE code = ?", (coupon_code,)).fetchone()
-                if coupon is None:
-                    raise APIError(404, "COUPON_NOT_FOUND", "Coupon does not exist")
-                # Redemption is an order's coupon reference; UNIQUE orders.coupon_code is the backstop.
-                if connection.execute("SELECT 1 FROM orders WHERE coupon_code = ?", (coupon_code,)).fetchone():
-                    raise APIError(409, "COUPON_ALREADY_REDEEMED", "Coupon has already been redeemed")
-                percent = coupon["discount_percent"]
-            # Calculate in integer cents; apply one discount to the summed order subtotal.
-            gross = sum(item["unit_price_cents"] * item["quantity"] for item in items)
-            discount = (gross * percent + 50) // 100  # Round half up once on the order total.
+            quote = self._checkout_quote(connection, cart_id, coupon_code)
+            # A dummy payment may only confirm the exact price/quantity the shopper reviewed.
+            if expected_quote is not None and quote != expected_quote:
+                raise APIError(409, "QUOTE_CHANGED", "Your cart or prices changed. Return to chat and check out again")
+            items = quote["items"]
+            gross, discount, percent = quote["gross_cents"], quote["discount_cents"], quote["discount_percent"]
             order_id = str(uuid.uuid4())
             # The coupon reference becomes a successful redemption only when this transaction commits.
             connection.execute(
@@ -186,13 +204,13 @@ class Store:
                 # Defensive conditional update; writer serialization also protects the preceding reads.
                 updated = connection.execute(
                     "UPDATE products SET inventory = inventory - ? WHERE id = ? AND inventory >= ?",
-                    (item["quantity"], item["id"], item["quantity"]),
+                    (item["quantity"], item["product_id"], item["quantity"]),
                 )
                 if updated.rowcount != 1:
                     raise APIError(409, "INSUFFICIENT_STOCK", "Inventory changed; retry checkout")
                 # Snapshot the purchased name, price, and quantity rather than joining the live catalog later.
                 connection.execute("INSERT INTO order_items VALUES (?, ?, ?, ?, ?, ?)",
-                                   (order_id, item["id"], item["name"], item["unit_price_cents"],
+                                   (order_id, item["product_id"], item["product_name"], item["unit_price_cents"],
                                     item["quantity"], item["unit_price_cents"] * item["quantity"]))
             connection.execute("UPDATE carts SET status = 'checked_out' WHERE id = ?", (cart_id,))
             # Commit the replay record with every checkout effect, making a lost response safe to retry.

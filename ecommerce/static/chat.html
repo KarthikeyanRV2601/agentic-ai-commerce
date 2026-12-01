@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#382548">
+  <meta name="description" content="The Daily Supply. A small collection of coffee, tea, and everyday brewing essentials.">
+  <title>The Daily Supply · Everyday essentials</title>
+  <link rel="icon" href="/assets/warehouse.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/chat.css">
+  <script type="module" src="/assets/chat.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#chat-app">Skip to products</a>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 0V6a4 4 0 0 1 8 0v1m-8 4a4 4 0 0 0 8 0"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-9 9H4l-3 2 2-6a9 9 0 1 1 18-5Z"/><path d="M7 10h10M7 14h6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C7 2 2 9 7 16s15 3 13-13ZM5 21 16 9"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 7h12v8a5 5 0 0 1-10 0L4 7Zm12 1h2a3 3 0 0 1 0 6h-2M3 22h17M7 1v2m5-2v2"/></symbol>
+  </defs></svg>
+  <div class="announcement-bar"><span>GOOD THINGS. EVERY DAY.</span><span>A small collection. A little more intention.</span></div>
+  <header class="site-header">
+    <div class="header-main page-width">
+      <button id="menu-toggle" class="icon-button menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <a class="wordmark" href="/" aria-label="The Daily Supply home"><span>the daily</span><strong>supply<span>.</span></strong></a>
+      <nav class="desktop-nav" aria-label="Shopping"><a href="/#shop" data-nav="shop">Products</a><a href="/#bag" data-nav="bag">Shopping bag</a></nav>
+      <form class="header-search" id="search-form" role="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="product-search" type="search" placeholder="What are you looking for?" aria-label="Search products" autocomplete="off"><span class="search-key" aria-hidden="true">⌘ K</span></form>
+      <button class="header-chat icon-button" id="chat-toggle" data-open-chat aria-label="Open shopping chat" aria-haspopup="dialog" aria-controls="chat-drawer"><svg class="icon"><use href="#i-chat"/></svg><span>Let’s chat</span></button>
+      <a class="icon-button bag-link" href="/#bag" aria-label="Shopping bag"><svg class="icon"><use href="#i-bag"/></svg><span id="bag-count" class="bag-count" hidden>0</span></a>
+    </div>
+    <div class="header-bottom page-width"><nav aria-label="Collections"><button data-category="all" aria-pressed="true">All essentials</button><button data-category="pantry" aria-pressed="false">Coffee &amp; tea</button><button data-category="brewing" aria-pressed="false">Made for brewing</button></nav><span class="header-note">Thoughtfully selected for your everyday.</span></div>
+    <nav id="site-menu" class="site-menu" aria-label="More navigation" hidden><a href="/#shop">Shop all products</a><a href="/#bag">Your shopping bag</a><button data-open-chat>Shopping chat · offline demo</button><a href="/#report">Admin overview</a><a href="/#coupons">Coupon manager</a><a href="/store#products">Classic storefront</a></nav>
+  </header>
+  <main id="chat-app" class="page-width" tabindex="-1" aria-busy="true"><div class="loading-state"><span class="loader"></span>Getting the good things ready…</div></main>
+  <footer class="site-footer"><div class="page-width footer-inner"><div><a href="/" class="footer-brand">the daily supply.</a><p>Everyday essentials.<br>Thoughtfully selected.</p></div><nav aria-label="Footer"><a href="/#shop">Shop the collection</a><a href="/#bag">Shopping bag</a><button data-open-chat>Ask the daily assistant</button></nav><nav aria-label="Administration"><span>BEHIND THE STORE</span><a href="/#report">Admin overview</a><a href="/#coupons">Coupons</a></nav><p class="footer-small">A considered collection.<br>A better everyday.<br><span>© The Daily Supply 2026</span></p></div></footer>
+  <button class="chat-launcher" data-open-chat aria-label="Open shopping chat" aria-haspopup="dialog" aria-controls="chat-drawer"><svg class="icon"><use href="#i-chat"/></svg><span>A little help?</span></button>
+  <dialog id="chat-drawer" class="chat-drawer" aria-label="Shopping chat"></dialog>
+  <div id="shop-toast" class="shop-toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="notice error">Please enable JavaScript to browse products, manage your bag, and use demo checkout.</p></noscript>
+</body>
+</html>

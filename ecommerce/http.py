@@ -9,18 +9,26 @@ import sqlite3
 from urllib.parse import unquote, urlsplit
 
 from .service import APIError
+from .chat import ChatService
 
 
 LOG = logging.getLogger(__name__)
 MAX_BODY_BYTES = 65536
 STATIC_ROOT = Path(__file__).with_name("static")
 STATIC_ROUTES = {
-    "/": ("index.html", "text/html; charset=utf-8"),
+    "/": ("chat.html", "text/html; charset=utf-8"),
+    "/chat": ("chat.html", "text/html; charset=utf-8"),
+    "/payment": ("chat.html", "text/html; charset=utf-8"),
+    "/store": ("index.html", "text/html; charset=utf-8"),
+    "/assets/chat.js": ("chat.js", "text/javascript; charset=utf-8"),
+    "/assets/chat.css": ("chat.css", "text/css; charset=utf-8"),
     "/assets/styles.css": ("styles.css", "text/css; charset=utf-8"),
     "/assets/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/assets/checkout-state.mjs": ("checkout-state.mjs", "text/javascript; charset=utf-8"),
     "/assets/warehouse.svg": ("warehouse.svg", "image/svg+xml"),
     "/assets/daily-ritual.jpg": ("daily-ritual.jpg", "image/jpeg"),
+    **{f"/assets/products/{product}.jpg": (f"products/{product}.jpg", "image/jpeg")
+       for product in ("coffee", "tea", "mug", "filter", "kettle")},
 }
 
 
@@ -42,6 +50,7 @@ class StoreServer(ThreadingHTTPServer):
 
     def __init__(self, address, store):
         self.store = store
+        self.chat = ChatService(store.db)
         super().__init__(address, Handler)
 
     def get_request(self):
@@ -114,6 +123,12 @@ class Handler(BaseHTTPRequestHandler):
             (r"/admin/coupons", {"GET", "POST"}),
             (r"/admin/orders", {"GET"}),
             (r"/admin/report", {"GET"}),
+            (r"/chat/tools", {"GET"}),
+            (r"/chat/sessions", {"POST"}),
+            (r"/chat/sessions/([^/]+)", {"GET"}),
+            (r"/chat/sessions/([^/]+)/messages", {"POST"}),
+            (r"/payments/([^/]+)", {"GET"}),
+            (r"/payments/([^/]+)/confirm", {"POST"}),
         )
         for pattern, methods in routes:
             match = re.fullmatch(pattern, path)
@@ -132,6 +147,24 @@ class Handler(BaseHTTPRequestHandler):
             return 200, {"status": "ok"}, {}
         if path == "/products":
             return 200, store.list_products(), {}
+        if path == "/chat/tools":
+            return 200, self.server.chat.tools(), {}
+        if path == "/chat/sessions":
+            self._body()
+            session = self.server.chat.create_session()
+            return 201, session, {"Location": f'/chat/sessions/{session["id"]}'}
+        if pattern == r"/chat/sessions/([^/]+)":
+            return 200, self.server.chat.get_session(parts[0]), {}
+        if pattern == r"/chat/sessions/([^/]+)/messages":
+            body = self._body(required=("request_id", "message", "expected_version"))
+            result, replay = self.server.chat.send(parts[0], **body)
+            return 200, result, {"Idempotency-Replayed": str(replay).lower()}
+        if pattern == r"/payments/([^/]+)":
+            return 200, self.server.chat.get_payment(parts[0]), {}
+        if pattern == r"/payments/([^/]+)/confirm":
+            self._body()
+            order, replay = self.server.chat.pay(parts[0])
+            return (200 if replay else 201), order, {"Idempotency-Replayed": str(replay).lower()}
         if path == "/carts":
             self._body()
             cart = store.create_cart()

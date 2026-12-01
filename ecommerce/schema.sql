@@ -52,3 +52,29 @@ CREATE TABLE IF NOT EXISTS checkout_requests (
     request_fingerprint TEXT NOT NULL,
     order_id TEXT NOT NULL UNIQUE REFERENCES orders(id)
 );
+
+-- Offline chat turns commit their tool effects and replay response together.
+CREATE TABLE IF NOT EXISTS chat_sessions (
+    id TEXT PRIMARY KEY,
+    cart_id TEXT NOT NULL REFERENCES carts(id),
+    coupon_code TEXT REFERENCES coupons(code),
+    payment_id TEXT REFERENCES dummy_payments(id),
+    version INTEGER NOT NULL DEFAULT 0 CHECK (version >= 0),
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS dummy_payments (
+    id TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL REFERENCES chat_sessions(id),
+    cart_id TEXT NOT NULL REFERENCES carts(id),
+    coupon_code TEXT REFERENCES coupons(code),
+    quote_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS chat_turns (
+    session_id TEXT NOT NULL REFERENCES chat_sessions(id),
+    request_id TEXT NOT NULL,
+    message TEXT NOT NULL,
+    expected_version INTEGER NOT NULL,
+    response_json TEXT NOT NULL,
+    PRIMARY KEY (session_id, request_id)
+);

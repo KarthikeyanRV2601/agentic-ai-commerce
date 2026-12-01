@@ -1,4 +1,31 @@
-# Storefront hero asset
+# Storefront image assets
+
+## Product photography — December 2026 redesign
+
+Five separate product photographs were created with the built-in `image_gen` tool for the existing
+catalog. They are local illustrative product images, not photographs of physical stock or externally
+licensed product listings. No external image CDN or API key is required at runtime.
+
+| Asset | Subject | Web copy |
+|---|---|---|
+| `products/coffee.jpg` | Unbranded kraft coffee bag, wooden scoop, roasted beans | 800 × 800 JPEG |
+| `products/tea.jpg` | Sage-green tea tin, loose leaves, wooden spoon | 800 × 800 JPEG |
+| `products/mug.jpg` | Cream speckled ceramic mug | 800 × 800 JPEG |
+| `products/filter.jpg` | Unbleached cone paper filters on a ceramic stand | 800 × 800 JPEG |
+| `products/kettle.jpg` | Sage-green gooseneck kettle | 800 × 800 JPEG |
+
+Shared generation direction: square premium natural studio product photography, warm ivory seamless
+background, soft upper-left daylight, gentle shadows, three-quarter camera angle, tactile materials,
+centered fully visible subject, no text, branding, people, watermarks, UI, or collage. Each subject
+was generated in its own call. Coffee additionally requested a folded kraft bag and scattered beans;
+the other subject descriptions correspond to the table above.
+
+Original generated PNGs remain in Codex's generated-images directory. The workspace copies were
+resampled to 800 pixels square and JPEG encoded at quality 82 using macOS `sips`; scene contents
+and product geometry were not edited. Total product-image delivery size is approximately 481 KiB.
+Explicit allowlisted routes under `/assets/products/` serve the images with JPEG MIME types.
+
+## Earlier storefront hero
 
 - Final asset: `daily-ritual.jpg` (2172 × 724, approximately 360 KB).
 - Created with the built-in `image_gen` tool, photorealistic-natural mode; no external stock-image/CDN dependency.
