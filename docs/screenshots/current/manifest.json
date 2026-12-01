@@ -1,0 +1,758 @@
+[
+  {
+    "file": "01-catalog.jpg",
+    "title": "Product catalog and five product photographs",
+    "group": "Catalog",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "02-navigation.jpg",
+    "title": "Navigation menu and all application pages",
+    "group": "Catalog",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "03-search.jpg",
+    "title": "Product search by name",
+    "group": "Catalog",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "04-search-and-category.jpg",
+    "title": "Search combined with the coffee and tea filter",
+    "group": "Catalog",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "05-brewing-filter.jpg",
+    "title": "Brewing collection filter",
+    "group": "Catalog",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "06-price-ascending.jpg",
+    "title": "Price sorting from low to high",
+    "group": "Catalog",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "07-price-descending.jpg",
+    "title": "Price sorting from high to low",
+    "group": "Catalog",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "08-no-results.jpg",
+    "title": "No search results and clear-filter recovery action",
+    "group": "Catalog",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "09-clear-search.jpg",
+    "title": "Cleared search and category filters",
+    "group": "Catalog",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "10-empty-bag.jpg",
+    "title": "Empty shopping bag",
+    "group": "Bag",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "11-empty-report.jpg",
+    "title": "Empty admin overview and report refresh",
+    "group": "Administration",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "12-empty-coupons.jpg",
+    "title": "Coupon manager before rewards are earned",
+    "group": "Administration",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "13-coupon-milestone-error.jpg",
+    "title": "Coupon generation before an eligible milestone",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "14-product-quantity.jpg",
+    "title": "Selecting a product quantity before adding",
+    "group": "Bag",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "15-multiple-items.jpg",
+    "title": "Multiple products added to the shared bag",
+    "group": "Bag",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "16-increase-quantity.jpg",
+    "title": "Increasing a bag quantity recalculates totals",
+    "group": "Bag",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "17-replace-quantity.jpg",
+    "title": "Replacing a line quantity through the number input",
+    "group": "Bag",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "18-invalid-quantity.jpg",
+    "title": "Fractional quantity rejected with unchanged bag",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "19-remove-item.jpg",
+    "title": "Removing a product recalculates the bag",
+    "group": "Bag",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "20-chat-shared-bag.jpg",
+    "title": "Shopping chat uses the catalog and bag session",
+    "group": "Chat",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "21-chat-products.jpg",
+    "title": "Chat tool: list current products",
+    "group": "Chat",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "22-chat-cart.jpg",
+    "title": "Chat tool: inspect the shared cart",
+    "group": "Chat",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "23-chat-multi-add.jpg",
+    "title": "Chat tool: add multiple products atomically",
+    "group": "Chat",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "24-chat-set-quantity.jpg",
+    "title": "Chat tool: replace an existing quantity",
+    "group": "Chat",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "25-chat-remove-item.jpg",
+    "title": "Chat tool: remove a cart line",
+    "group": "Chat",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "26-chat-help.jpg",
+    "title": "Unrecognized command guidance",
+    "group": "Chat",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "27-chat-unknown-product.jpg",
+    "title": "Unknown product rejected without mutation",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "28-chat-invalid-quantity.jpg",
+    "title": "Chat quantity validation",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "29-chat-stock-error.jpg",
+    "title": "Insufficient stock reported in chat",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "30-chat-rollback-trace.jpg",
+    "title": "Failed multi-add rolls back earlier tool effects",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "31-chat-invalid-coupon.jpg",
+    "title": "Unknown coupon rejected in chat",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "32-new-session.jpg",
+    "title": "New shopping session starts with an empty bag",
+    "group": "Chat",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "33-empty-checkout.jpg",
+    "title": "Empty checkout rejected safely",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "34-normal-bag.jpg",
+    "title": "A normal order without a coupon",
+    "group": "Checkout",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "35-payment-review.jpg",
+    "title": "Reviewed dummy payment before order creation",
+    "group": "Checkout",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "36-normal-receipt.jpg",
+    "title": "Successful dummy payment and order receipt",
+    "group": "Checkout",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "37-receipt-reload.jpg",
+    "title": "The original receipt restored after reload",
+    "group": "Checkout",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "38-coupon-generated.jpg",
+    "title": "Generating an eligible milestone coupon",
+    "group": "Coupons",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "39-no-next-milestone.jpg",
+    "title": "Another coupon requires the next order milestone",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "40-bag-invalid-coupon.jpg",
+    "title": "Unknown coupon error from the bag form",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "41-bag-coupon-applied.jpg",
+    "title": "Applying a valid coupon previews exact savings",
+    "group": "Coupons",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "42-bag-coupon-removed.jpg",
+    "title": "Removing the selected coupon in the bag",
+    "group": "Coupons",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "43-chat-coupon-applied.jpg",
+    "title": "Chat tool: validate and save a coupon",
+    "group": "Coupons",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "44-chat-coupon-removed.jpg",
+    "title": "Chat tool: remove the saved coupon",
+    "group": "Coupons",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "45-coupon-manager-to-bag.jpg",
+    "title": "Applying an available coupon directly from the manager",
+    "group": "Coupons",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "46-discounted-review.jpg",
+    "title": "Discounted dummy-payment review",
+    "group": "Checkout",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "47-coupon-recalculation.jpg",
+    "title": "Coupon savings recalculated after a quantity change",
+    "group": "Coupons",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "48-superseded-payment.jpg",
+    "title": "An old payment link is invalidated by bag edits",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "49-payment-reprepared.jpg",
+    "title": "A current payment link prepared after editing",
+    "group": "Checkout",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "50-discounted-receipt.jpg",
+    "title": "Discounted order confirmed at the reviewed amount",
+    "group": "Checkout",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "51-coupon-redeemed.jpg",
+    "title": "Coupon ledger records successful redemption",
+    "group": "Coupons",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "52-coupon-ledger.jpg",
+    "title": "Available and redeemed coupons in one ledger",
+    "group": "Administration",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "53-used-coupon-error.jpg",
+    "title": "Previously redeemed coupon rejected",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "54-remove-last-item.jpg",
+    "title": "Removing the last item returns to the empty bag",
+    "group": "Bag",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "55-limited-stock-bag.jpg",
+    "title": "Ordering the final two kettle units",
+    "group": "Bag",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "56-order-in-bag.jpg",
+    "title": "Completed order displayed as a read-only bag receipt",
+    "group": "Checkout",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "57-sold-out-product.jpg",
+    "title": "Sold-out product and disabled add controls",
+    "group": "Catalog",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "58-reconciled-report.jpg",
+    "title": "Revenue, discounts, product quantities, and coupon counts reconcile",
+    "group": "Administration",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "59-missing-payment-link.jpg",
+    "title": "Missing payment ID with recovery navigation",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "60-unknown-payment.jpg",
+    "title": "Unknown payment link with recovery navigation",
+    "group": "Errors",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "61-classic-storefront.jpg",
+    "title": "Earlier standalone storefront remains available",
+    "group": "Compatibility",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "62-mobile-catalog.jpg",
+    "title": "Responsive phone catalog and product photographs",
+    "group": "Mobile",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "file": "63-mobile-navigation.jpg",
+    "title": "Mobile navigation menu",
+    "group": "Mobile",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "file": "64-mobile-bag.jpg",
+    "title": "Responsive bag with quantity and coupon controls",
+    "group": "Mobile",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "file": "65-mobile-chat.jpg",
+    "title": "Mobile shopping chat and shared cart",
+    "group": "Mobile",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "file": "66-mobile-tool-trace.jpg",
+    "title": "Expanded tool arguments and results on a phone",
+    "group": "Mobile",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "file": "67-mobile-payment-review.jpg",
+    "title": "Mobile dummy-payment review and confirmation action",
+    "group": "Mobile",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "file": "68-mobile-coupons.jpg",
+    "title": "Mobile coupon manager and redemption statuses",
+    "group": "Mobile",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "file": "69-mobile-report.jpg",
+    "title": "Mobile administration report and purchased quantities",
+    "group": "Mobile",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "file": "70-store-unavailable.jpg",
+    "title": "Injected catalog failure and reconnect control",
+    "group": "Recovery",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "71-reconnected.jpg",
+    "title": "Catalog restored after reconnect",
+    "group": "Recovery",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "72-interrupted-chat-reply.jpg",
+    "title": "Injected post-commit add reply failure with locked edits",
+    "group": "Recovery",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "73-pending-turn-reload.jpg",
+    "title": "Pending message and safe retry restored after reload",
+    "group": "Recovery",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "74-chat-recovered-once.jpg",
+    "title": "Safe chat replay recovers one item instead of adding twice",
+    "group": "Recovery",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "75-interrupted-payment-reply.jpg",
+    "title": "Injected post-commit payment reply failure with retry action",
+    "group": "Recovery",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "76-payment-recovered-once.jpg",
+    "title": "Repeated payment confirmation returns the original receipt",
+    "group": "Recovery",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "77-reviewed-price-change.jpg",
+    "title": "Controlled catalog price change blocks payment at an unreviewed amount",
+    "group": "Boundary fixtures",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "78-price-change-recovery.jpg",
+    "title": "Newly reviewed price can be confirmed successfully",
+    "group": "Boundary fixtures",
+    "viewport": {
+      "height": 854,
+      "width": 1366
+    }
+  },
+  {
+    "file": "79-stock-changed-at-payment.jpg",
+    "title": "Controlled stock exhaustion blocks final payment",
+    "group": "Boundary fixtures",
+    "viewport": {
+      "height": 720,
+      "width": 1280
+    }
+  },
+  {
+    "file": "80-stock-change-recovery.jpg",
+    "title": "Unavailable item removed after a payment-time stock failure",
+    "group": "Boundary fixtures",
+    "viewport": {
+      "height": 720,
+      "width": 1280
+    }
+  },
+  {
+    "file": "81-coupon-race-at-payment.jpg",
+    "title": "Another committed checkout consumes the coupon before confirmation",
+    "group": "Boundary fixtures",
+    "viewport": {
+      "height": 720,
+      "width": 1280
+    }
+  },
+  {
+    "file": "82-coupon-race-recovery.jpg",
+    "title": "Checkout succeeds after removing the consumed coupon",
+    "group": "Boundary fixtures",
+    "viewport": {
+      "height": 720,
+      "width": 1280
+    }
+  },
+  {
+    "file": "83-stale-tab-conflict.jpg",
+    "title": "A stale tab is rejected and refreshed before another mutation",
+    "group": "Errors",
+    "viewport": {
+      "height": 720,
+      "width": 1280
+    }
+  },
+  {
+    "file": "84-stale-tab-recovery.jpg",
+    "title": "Explicit retry after refresh applies one intended addition",
+    "group": "Recovery",
+    "viewport": {
+      "height": 720,
+      "width": 1280
+    }
+  }
+]

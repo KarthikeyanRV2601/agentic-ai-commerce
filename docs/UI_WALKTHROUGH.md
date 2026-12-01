@@ -1,6 +1,11 @@
-# UI screenshot walkthrough
+# Historical UI screenshot walkthrough
 
 [Back to README](../README.md) · [Run instructions](RUNNING.md) · [API reference](API.md) · [Validation record](VALIDATION.md)
+
+This guide preserves the original 24-image layout. The authoritative current UI evidence is the
+[84-image feature gallery](FEATURE_GALLERY.md), embedded in the [README](../README.md), with separate
+[laptop/mobile mockups](mockups/README.md). The original storefront remains at `/store`; captures
+25–27 document the first chat layout, and 28–33 document the earlier redesign review.
 
 ## Capture provenance
 
@@ -25,7 +30,7 @@ From the repository root, choose an unused database path and start:
 python3 -m ecommerce --db data/screenshot-session.sqlite3 --port 8766 --milestone 1 --discount-percent 10
 ```
 
-Open http://127.0.0.1:8766/ in a browser. Use the numbered steps below. The database must be fresh to
+Open http://127.0.0.1:8766/store in a browser. Use the numbered steps below. The database must be fresh to
 obtain the same stock/revenue figures. No customer identity, credentials, or real payment is involved.
 Click any screenshot to open the original asset.
 
@@ -163,7 +168,7 @@ Use a fresh process (it creates/removes its own temporary database):
 python3 -m examples.screenshot_fault_server --port 8767
 ```
 
-Open http://127.0.0.1:8767/. The first catalog request returns a one-shot `503 DEMO_STORE_UNAVAILABLE`.
+Open http://127.0.0.1:8767/store. The first catalog request returns a one-shot `503 DEMO_STORE_UNAVAILABLE`.
 After reconnect, the first successful checkout response is replaced by a one-shot
 `503 DEMO_CHECKOUT_RESPONSE_UNAVAILABLE` **after the checkout transaction has committed**. A matching
 retry receives the existing order. This simulates response uncertainty without modifying production

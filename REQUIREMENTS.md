@@ -3,6 +3,33 @@
 IDs match the checklist extracted from the assignment in the chat. File/method references are
 relative to this repository. Tests are in `tests/test_store.py` and `tests/test_http.py`.
 
+## Current storefront redesign — 1 December 2026
+
+| Requirement | Implementation / evidence |
+|---|---|
+| UI1 Full-width storefront | Edge-to-edge header/footer and fluid page layout in `chat.html`/`chat.css`; no framed sidebar shell |
+| UI2 Supplied IKEA-style structure | Top navigation, rounded search, photo grid, filters/sort, separate shopping bag and summary |
+| UI3 Different palette | Deep plum, soft lilac, warm cream; own branding and generated assets |
+| UI4 Minimal catalog with matching images | Five original SKUs; five local 800px product photos; asset routes tested for MIME/HEAD and file allowlisting |
+| UI5 Preserve shopping flows | Catalog and chat share a cart through existing message API; quantities/removal, coupon errors, checkout, payment/receipt, administration verified in browser |
+| UI6 Redesign before LLM integration | Offline label retained; Groq choice documented for next stage; no model/API-key integration added |
+
+Evidence: `docs/STOREFRONT.md`, screenshots 28–33, and the current section in `docs/VALIDATION.md`.
+
+## Offline agentic learning extension — 1 December 2026
+
+| Requirement | Implementation / evidence |
+|---|---|
+| Agent1 Simple shopping chat | `/` and `/chat`; `chat.html`, `chat.js`, `chat.css`; real browser flow |
+| Agent2 Add products and enter coupons in chat | `OfflinePlanner`, `ShoppingTools`; multi-add, quantity/removal, coupon preview and errors; `tests/test_chat.py` |
+| Agent3 Checkout and dummy payment redirect | `prepare_checkout` tool → `/payment?id=...` → Pay demo → existing atomic `Store.checkout`; receipt reload, replay, quote/stock/coupon failure tests |
+| Agent4 Tool boundary for later MCP | Eight validated JSON Schema contracts, session-bound execution, read-only catalog at `/chat/tools`; actual MCP transport deferred |
+| Agent5 Learn agentic engineering | `docs/AGENTIC_AI.md`, `docs/CHAT_API.md`, expanded design decisions, visible execution traces, offline-first label, isolated retry-fault example |
+
+User preference: **offline demo first**. Existing store data and behavior are preserved; the manual
+storefront moved to `/store`. The new tests also cover response/turn rollback, existing-schema upgrade,
+stale tabs, repeated/concurrent additions, payment retries, last-unit and coupon races.
+
 | Requirement | Implementation / evidence |
 |---|---|
 | Req1 Product fields | `schema.sql` products; `Store.list_products()` |
@@ -108,3 +135,18 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | Shot2 Errors and recovery | Quantity, stock, invalid/redeemed coupon, ineligible generation, sold-out state; separate labelled catalog/post-commit 503 fixture and successful one-order retry |
 | Shot3 README and detailed guide | All captures embedded in the README gallery and docs/UI_WALKTHROUGH.md with reproduction steps and evidence boundaries |
 | Shot4 Validation and publication | JPEG signatures/dimensions and local documentation paths checked; reports reconciled; committed and pushed using the requested personal email, with remote verification in final handoff |
+
+## Current feature gallery, device mockups, and documentation refresh
+
+| Requirement | Implementation / evidence |
+|---|---|
+| Req1 Screenshots for every implemented browser feature and applicable errors/flows | 84 actual captures in `docs/screenshots/current/`; all eight tools, catalog/bag/payment/coupons/admin, mobile, empty/error/recovery states; manifest and FEATURE_GALLERY.md index |
+| Req2 Laptop and mobile mockups | Four browser-rendered 1400 × 1040 boards in `docs/mockups/`; exact screenshot sources plus reproducible HTML/CSS, clearly labelled presentation frames |
+| Req3 Add all screenshots/mockups to GitHub README | README embeds every manifest capture in grouped details and all four device exports, with click-through originals |
+| Req4 Validate application and documentation | 41 Python tests and 5 JavaScript tests passed; syntax/compile, real browser flows, image/manifest/local-link/whitespace checks; docs/VALIDATION.md |
+| Req5 Meaningful personal-email commits and push | Coherent feature and documentation increments using karthikradha06@gmail.com; final handoff records commit IDs and verifies remote main after push |
+| Req6 Refresh README documentation | Current quick start, routes, features, architecture/invariants, API links, test commands/results, time boundaries, limitations, LLM/MCP next stage, and separate current/historical evidence |
+
+API/protocol-only failure codes are covered at the domain/HTTP boundary rather than fabricated as
+browser features. Controlled fixture screenshots, browser viewport tests, and device presentations
+do not claim real outages, physical hardware validation, or exhaustive interleaving coverage.

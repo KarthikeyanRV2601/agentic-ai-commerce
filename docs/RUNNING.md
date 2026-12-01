@@ -31,6 +31,16 @@ curl -i http://127.0.0.1:8000/health
 Expected response: `200` with `{"status":"ok"}`. Stop the server with Ctrl+C in its terminal.
 Run commands from the repository root. The entry point is `python3 -m ecommerce`.
 
+The default page is the full-width **photo storefront**. Its **Let’s chat** button opens the offline
+shopping dialog and shares the catalog's cart. Try `add 2 coffee and 1 mug`, enter a provided
+code with `apply coupon CODE`, and send `checkout`. Review the dummy payment page and select **Pay demo**.
+No LLM credentials or real payment details are needed. The [learning guide](AGENTIC_AI.md) explains
+the implementation and how to obtain a valid coupon. Current administration is at `/#report` and
+`/#coupons`. The earlier standalone store remains at `/store` with its separate manual cart.
+See [the storefront guide](STOREFRONT.md) for current pages and interactions, the
+[84-image gallery](FEATURE_GALLERY.md) for feature/error reproduction, and the
+[device mockup guide](mockups/README.md) for static laptop/mobile preview sources.
+
 ## Configuration
 
 | Option | Default | Meaning |
@@ -73,11 +83,34 @@ following products exactly once as part of the initial settings/seed transaction
 | `filter` | Coffee Filters | 599 | 100 |
 | `kettle` | Limited Edition Kettle | 4999 | 2 |
 
-Restarting the same database retains carts, orders, inventory deductions, coupon records, and checkout
-keys. Carts do not reserve stock. Initialization is repeatable; versioned schema-upgrade migrations
+Restarting the same database retains carts, orders, inventory deductions, coupon records, checkout
+keys, chat sessions/turns, and dummy payment quotes. The learning extension adds three tables with
+`CREATE TABLE IF NOT EXISTS`; existing store rows are retained. Carts do not reserve stock.
+Initialization is repeatable; versioned schema-upgrade migrations
 are intentionally deferred. SQLite databases/WAL files are ignored by Git and are not part of the submission.
 
-## Browser flow
+## Current browser flow
+
+1. Open `/`, search/filter/sort the catalog, choose quantities, and add items.
+2. Open **Shopping bag** (`/#bag`) to replace quantities, remove lines, and apply/remove an optional coupon.
+3. Use **Let's chat** to inspect or change the same cart; `show products`, `add 2 coffee and 1 mug`,
+   `show cart`, `set coffee to 3`, `remove mug`, `apply coupon CODE`, and `checkout` are example commands.
+4. **Continue to checkout**, or chat `checkout`, prepares a quote and opens `/payment?id=...`.
+5. Review and select **Pay demo** to create the order. Reload restores the same receipt.
+6. Open **Menu → Admin overview** (`/#report`) or **Coupons** (`/#coupons`) for reports and eligible rewards.
+
+Conversation IDs persist per browser origin; pending message envelopes persist per tab. If a reply
+is uncertain, use **Retry last message safely** with the retained request. A stale-tab conflict requires
+a refresh before another intended mutation. Payment retries use a server-derived stable key.
+Preparing a quote neither reserves stock nor redeems a coupon. Final confirmation can reject stock,
+coupon, or reviewed-price changes. Return to the bag, correct it, and prepare a new link.
+
+See [the learning guide](AGENTIC_AI.md#run-and-try-the-flow) for commands and transaction details, or
+[FEATURE_GALLERY.md](FEATURE_GALLERY.md) for the complete screenshot/reproduction index.
+
+## Earlier standalone browser flow
+
+This section describes the original storefront at `/store` and its independent manual cart.
 
 See the [24-image UI walkthrough](UI_WALKTHROUGH.md) for screenshots of these flows, validation errors,
 mobile layouts, and the separately labelled reconnect/retry fault demonstration.
@@ -143,7 +176,10 @@ running demonstration server. JavaScript tests use Node's built-in runner withou
 | Coupon is invalid or already redeemed | Correct the code or select another available coupon; failed checkout does not consume it |
 | Insufficient stock | Reduce/remove the unavailable quantity; checkout revalidates current stock |
 | Uncertain checkout / network error | Use **Retry checkout** with its retained key and coupon |
-| Storage disabled | Enable localStorage for the app's origin before checkout |
+| Storage disabled | Enable localStorage and sessionStorage for the app's origin |
+| Pending chat update | Open chat and use **Retry last message safely**; do not start a different mutation |
+| CONVERSATION_CHANGED | Refresh the current state, review it, then explicitly resend the intended command |
+| QUOTE_CHANGED or superseded payment | Return to the bag, review/correct it, and prepare a new payment link |
 | Browser still shows an older UI | Reload the page; when Python routing changes, restart the server as well |
 | `DATABASE_BUSY` | Wait and retry; checkout must reuse the same key and payload |
 

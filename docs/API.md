@@ -2,6 +2,10 @@
 
 [Back to README](../README.md) · [Run instructions](RUNNING.md) · [Business rules](BUSINESS_RULES.md)
 
+The conversation, tool catalog, and dummy payment endpoints are documented separately in
+[Chat and dummy payment API](CHAT_API.md). The default page `/` opens the redesigned storefront
+with its shared shopping bag/chat; the earlier standalone storefront is `/store`.
+
 Base URL: `http://127.0.0.1:8000`. All `/admin/*` routes are administrative; authentication is intentionally omitted for this assignment.
 
 
@@ -12,7 +16,8 @@ Responses are JSON with `Cache-Control: no-store`. All timestamps are UTC ISO 86
 
 ### Endpoints
 
-The frontend lives at `GET /` (`200 text/html`). Its local files are served from explicit
+The shopping chat lives at `GET /` and `/chat`; the original frontend lives at `GET /store`
+(`200 text/html`). Their local files are served from explicit
 `/assets/*` paths with the appropriate CSS/JavaScript/SVG MIME types; GET and HEAD are supported.
 These routes use a same-origin content security policy and never expose arbitrary filesystem paths.
 

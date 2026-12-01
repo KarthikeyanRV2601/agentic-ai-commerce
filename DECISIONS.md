@@ -2,6 +2,85 @@
 
 [Back to README](README.md) · [API reference](docs/API.md) · [Run instructions](docs/RUNNING.md) · [Validation evidence](docs/VALIDATION.md) · [Time spent](docs/TIME_SPENT.md)
 
+## Decision: Actual screenshot evidence and reproducible device presentations
+
+The user requested screenshots for every feature, errors/flows, laptop/mobile mockups, README
+updates, and publication. The resulting [84-image gallery](docs/FEATURE_GALLERY.md) embeds all current
+captures in the README and records captions, groups, and browser viewports in a JSON manifest.
+Historical layouts remain clearly separated from current evidence.
+
+Device presentations use committed HTML/CSS frames around exact screenshots instead of generating
+new screen pixels. This preserves real text, controls, prices, and observed state while providing
+laptop/phone previews. The [mockup sources](docs/mockups/README.md) reproduce all four exports without
+an external service. They are presentation assets, not claims of physical-device testing.
+
+A local-only fixture has separate temporary databases for catalog/lost-response failures and
+payment-time price, stock, and coupon changes. Controlled boundaries make the screenshots
+reproducible. Their labels explicitly distinguish injected responses from real network outages and
+controlled competing checkout from barrier-released concurrent tests. Normal startup imports none
+of these fixtures. No new runtime dependency, LLM integration, or production guarantee was added.
+
+## Storefront redesign — 1 December 2026
+
+The user replaced the proposed point-of-sale layout with IKEA storefront references and requested a
+different palette, full-width layout, and a minimal product collection with matching images. The final
+direction uses a top navigation bar, rounded search, spacious product grid, a separate bag page with
+an order summary, and The Daily Supply's own plum/lilac/cream visual identity. Restaurant fields,
+IKEA branding, unimplemented account features, ratings, delivery promises, and shipping charges were
+not introduced. The five existing products retain their IDs, prices, and inventory rules.
+
+Five new product photos were generated separately and prepared as local JPEGs. Their provenance is
+in [ASSETS.md](ecommerce/static/ASSETS.md). No runtime image CDN, frontend framework, or new package
+dependency was added. The earlier hero photograph is reused as an editorial collection banner.
+
+Catalog buttons, bag controls, and the chat dialog submit through the same conversation message
+endpoint, giving them one shared cart and the existing retry/version guarantees. The earlier `/store`
+interface remains available with its independent cart for compatibility. Current administration
+views at `/#report` and `/#coupons` use the new theme and the existing read/report/generation APIs.
+Order creation still occurs only at Pay demo; the visual work adds no new payment business rules.
+
+The chat uses a native dialog for focus containment and Escape-to-close. Responsive rules adapt the
+product grid and stack the bag/payment summary on phones. Both 1280px desktop and 390px mobile
+layouts were inspected. The [storefront guide](docs/STOREFRONT.md) records current routes and screenshots.
+Groq's free API was selected for the next learning stage; the user explicitly moved the redesign
+ahead of integration, so the current chat remains labelled offline and no LLM connection is claimed.
+
+## Learning extension — 1 December 2026
+
+The user requested a simple chat flow for adding items, entering supplied coupons, and checking out
+through a dummy payment page, with multiple tools/MCP as a later step. They explicitly selected
+**offline demo first**. The implementation follows that scope: a deterministic command planner,
+eight shopper tool contracts, persistent conversations, visible execution traces, and a separate
+payment confirmation page. No model integration or MCP server is claimed at this stage.
+
+The current photo storefront is the default page, with chat available as a dialog or through `/chat`;
+the original standalone storefront remains at `/store`. Conversations own their
+own carts while sharing inventory/coupons with the manual store. Keeping cart IDs in server-owned
+tool context prevents future model arguments from selecting arbitrary carts. The fixed command
+grammar makes tool effects inspectable before adding uncertain model planning.
+
+For this short, network-free engine, one outer SQLite transaction includes tool effects and the
+durable turn response. Savepoints roll back a failed multi-add while retaining an explanatory error
+turn. A `(session_id, request_id)` replay record prevents duplicate additions after lost responses;
+session versions reject stale turns from other tabs. First payment confirmation also advances the
+version, and payment replays leave it unchanged.
+
+Checkout preparation stores an immutable quote without consuming anything. Only **Pay demo** calls
+the existing atomic checkout with a server-derived stable key. Cart/coupon edits supersede earlier
+unpaid links; reviewed quote changes are rejected before order writes. The quote validation helper
+is shared with legacy checkout so the two paths use the same rounding, stock, and redemption rules.
+Three additive tables preserve existing store data; an old-schema upgrade test verifies this.
+
+The transaction adapter intentionally reuses Store behavior. A future LLM/MCP implementation must
+move all network/model calls outside writer transactions and add durable tool-level execution/resume
+records. Authentication, real payments, and payment-link expiry remain future work. The
+[learning guide](docs/AGENTIC_AI.md) explains these boundaries and staged exercises; the
+[chat API](docs/CHAT_API.md) documents the implemented contracts.
+
+The sections below describe the original assignment and its historical validation/effort. References
+there to deferred quote acknowledgement apply to the original manual checkout; the new dummy payment
+flow adds reviewed quotes. Current extension evidence is in the [validation record](docs/VALIDATION.md).
+
 ## Product inputs and engineering review priorities
 
 The assignment supplied the required cart, order, inventory, reward, reporting, testing, and delivery
@@ -368,7 +447,7 @@ validation rerun, and submission preparation (~15 minutes), plus screenshots/rec
 and the README walkthrough (~15 minutes), or roughly 70 minutes total. These are rounded session estimates, not
 an independently tracked personal timesheet; see [TIME_SPENT.md](docs/TIME_SPENT.md).
 
-The current validation record contains **23 passing Python tests and 5 passing JavaScript tests**, plus
+The original assignment validation record contains **23 passing Python tests and 5 passing JavaScript tests**, plus
 real browser shopping/coupon-error/stock-error checks, the executed API demo/curl guide, and CLI restart
 persistence. Exact scenarios, observed totals, and the difference between implemented and fault-injected
 error paths are recorded in [VALIDATION.md](docs/VALIDATION.md). Independent human sign-off is not implied.

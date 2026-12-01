@@ -2,6 +2,98 @@
 
 [Back to README](../README.md) · [Run instructions](RUNNING.md) · [API reference](API.md) · [Design decisions](../DECISIONS.md)
 
+## Complete feature gallery and device documentation — 1 December 2026
+
+This is the latest validation pass; earlier records below retain their original scope and counts.
+
+| Check | Command or method | Observed result |
+|---|---|---|
+| Full Python regression | `python3 -m unittest discover -s tests -v` | **41 tests passed** |
+| Client checkout-state tests | `node --test tests/checkout_state.test.mjs` | **5 tests passed** |
+| Script syntax | `node --check ecommerce/static/chat.js` | Passed |
+| Python compilation | `python3 -m compileall -q ecommerce tests examples` | Passed, including the local gallery fixture |
+| Current feature gallery | Actual browser navigation/input/actions; [complete index](FEATURE_GALLERY.md) | 84 JPEG captures, all embedded in README; all eight tools represented |
+| Catalog/bag | Search plus category, both sorts, no-results clear, selected add quantity, typed replacement, increment/decrement, removal, new session, sold-out state | Expected counts/totals; invalid quantity preserved the bag |
+| Chat and ordinary errors | Tool traces, help, unknown product/coupon, quantity/stock/empty-cart errors, multi-add rollback | Correct error/rollback states; no partial multi-add effects |
+| Coupons/payment | Generation, apply/remove from bag/chat/manager, quantity recalculation, normal/discounted payment, receipt reload, superseded/missing/unknown link | Tea order: 849 gross cents, 85 discount, 764 net; original receipt retained |
+| Normal-fixture report | Three orders; compare purchased units, gross, discount, net, coupon counts | Coffee 1, tea 1, kettle 2; gross 12146, discount 85, net 12061 cents; coupons 2 generated / 1 available / 1 redeemed |
+| Stale second tab | Same conversation in two actual browser tabs; first tab changes it, second tries a mutation | CONVERSATION_CHANGED, refresh, then one explicit intended addition; no silent stale mutation |
+| Pending-turn recovery | Injected 503 after an add commits; reload then safe retry | Pending envelope retained, edits locked, one coffee at 1299 cents recovered |
+| Payment-response recovery | Injected 503 after payment commits, repeat confirmation | Original receipt; one order and one deduction |
+| Payment boundary fixtures | Controlled price increase, zero stock, competing real coupon checkout before confirmation | QUOTE_CHANGED / INSUFFICIENT_STOCK / COUPON_ALREADY_REDEEMED; correction/review paths captured |
+| Phone views | 390 × 844 browser viewport: catalog, navigation, bag, chat/trace, payment review, coupons, report | Responsive views captured; no physical hardware claim |
+| Device presentation | Four native HTML/CSS boards, full-page browser export | Four 1400 × 1040 JPEGs; loaded images, captions, and frame alignment visually inspected |
+| Documentation/assets | Local Markdown target/anchor scan, manifest/README comparison, JPEG header/dimension checks, `git diff --check` | 16 Markdown files and 354 local targets/anchors resolve; all 84 unique captures and four device exports are embedded; mockup source links and whitespace pass |
+
+**Validation Anchor Used:** `python3 -m unittest discover -s tests -v`
+
+The normal n=1/x=10 gallery and each controlled fixture use separate temporary databases. User demo
+data was not reset. The [fixture guide](FEATURE_GALLERY.md#controlled-recovery-and-payment-boundary-fixtures)
+explains each trigger. HTTP 503 substitution is not a real outage/crash test; the coupon fixture
+executes a competing checkout before confirmation, while the automated suite exercises concurrent
+requests independently. Screenshots are actual renders, and device frames are labelled mockups.
+Documentation targets, image signatures/dimensions, manifest completeness, and whitespace passed
+before publication. No automated DOM regression suite, formal accessibility audit, physical-device,
+LLM/MCP, or real-payment validation is claimed.
+
+## Current storefront redesign — 1 December 2026
+
+| Check | Command or method | Observed result |
+|---|---|---|
+| Full regression suite | `python3 -m unittest discover -s tests -v` | **41 tests passed**; existing HTTP asset test extended to all five product JPEGs |
+| Existing client checkout-state suite | `node --test tests/checkout_state.test.mjs` | **5 tests passed** |
+| New storefront script syntax | `node --check ecommerce/static/chat.js` | Passed |
+| Python compilation | `python3 -m compileall -q ecommerce tests examples` | Passed |
+| Desktop storefront | 1280px browser; actual search, filters, selected quantity, add controls, price sort | All five photos loaded; page width 1280px; expected filter/sort results |
+| Shopping bag | Actual increment/decrement, removal, coupon entry, navigation, and chat interactions | Bag totals and count updated; chat and product buttons used the same cart |
+| Errors | Invalid coupon and excessive kettle quantity | `COUPON_NOT_FOUND` / `INSUFFICIENT_STOCK`; rejected changes did not affect the cart |
+| Checkout and receipt | Two completed dummy orders, including a generated coupon entered in the bag | Discounted tea: 849 gross cents, 85 discount, 764 net; receipt survived reload |
+| Report reconciliation | Redesigned admin overview after both orders | Two orders; 4947 gross cents, 85 discount, 4862 net; coffee 2, mug 1, tea 1 |
+| Retry from a product card | Isolated retry fixture substituted one 503 after committing `add 1 coffee`; reload and retry through the new dialog | One saved turn and one coffee at 1299 cents; new mutations disabled while pending |
+| Mobile layout | 390px viewport; actual catalog and bag inspected | Page width matched 390px, two-column catalog, stacked bag/summary; temporary viewport reset |
+
+**Validation Anchor Used:** `python3 -m unittest discover -s tests -v`
+
+Product photos are illustrative generated assets. Screenshots 28–33 capture the redesigned catalog,
+bag, receipt, chat dialog, and mobile pages; earlier captures remain historical layouts. The new
+browser checks used a separate n=1/x=10 database and a temporary retry-fault database. No original
+store data was reset. The injected HTTP 503 is not a real network outage. There is no automated DOM
+suite or formal accessibility audit, and LLM/MCP/real payment behavior remains outside this revision.
+
+## Offline shopping chat — 1 December 2026
+
+This section records the later learning extension. The original assignment's validation record below
+is retained with its original date and counts.
+
+| Check | Command or method | Result |
+|---|---|---|
+| Full Python suite | `python3 -m unittest discover -s tests -v` | **41 tests passed** (18 new chat/payment/upgrade checks; original 23 retained) |
+| Existing client checkout state | `node --test tests/checkout_state.test.mjs` | **5 tests passed**; these are the original manual-store tests |
+| New chat script syntax | `node --check ecommerce/static/chat.js` | Passed |
+| Python compilation | `python3 -m compileall -q ecommerce tests examples` | Passed |
+| Chat browser journey | Actual form/button interactions against an isolated n=1/x=10 database | Product additions, invalid coupon, stock rejection, redirect, Pay demo, persisted receipt, new order, valid coupon, tool trace |
+| Discounted dummy payment | Entered generated coupon in chat and confirmed payment | 849 gross cents, 85 discount cents, 764 net cents |
+| Chat replay UI | Separate `examples/chat_retry_fault_server.py` process; one injected post-commit 503, reload, Retry last message safely | One saved add turn; cart remained two coffees and one mug at 4098 cents |
+| New screenshots | Real browser captures 25–27, linked from README/learning guide | Shopping chat, payment review, discounted confirmation |
+
+**Validation Anchor Used:** `python3 -m unittest discover -s tests -v`
+
+The new automated tests cover multi-add rollback, lost-response replay across restart, concurrent
+message retries, conflicting IDs and stale versions, tool allowlisting/argument validation, failed
+turn persistence, invalid/used coupons, empty carts, quantity errors, and unknown/ambiguous commands.
+Payment coverage includes repeated/concurrent confirmation, failures after partial checkout writes,
+superseded links, reviewed-price drift, last-unit competition, coupon competition, stale chat commands
+after payment, and additive schema upgrade without resetting existing carts/inventory.
+
+An initial coupon-race assertion assumed which cart would win; it was corrected to verify the winner
+and loser independently of thread scheduling. The final full suite passes. Browser tests used only
+disposable demo data; the pre-existing store database was not used for them.
+
+The retry fixture deliberately substitutes an HTTP 503 after commit. It is not evidence of a real
+network disconnection or power-loss test. There is no new automated browser/DOM suite; the new chat UI
+was exercised manually through browser automation. No LLM/MCP or real payment integration is present
+or tested. Mobile-specific testing was not rerun for this extension.
+
 ## Visual walkthrough and recovery demonstration
 
 The [UI screenshot walkthrough](UI_WALKTHROUGH.md) contains 24 real browser captures of all primary
