@@ -48,9 +48,9 @@ def reject_constant(value):
 class StoreServer(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, address, store):
+    def __init__(self, address, store, planner=None):
         self.store = store
-        self.chat = ChatService(store.db)
+        self.chat = ChatService(store.db, planner=planner)
         super().__init__(address, Handler)
 
     def get_request(self):

@@ -30,7 +30,7 @@ def product_id(text):
 class OfflinePlanner:
     mode = "offline-demo"
 
-    def plan(self, message):
+    def plan(self, message, context=None):
         text = message.strip().rstrip(".!?").strip()
         text = re.sub(r"^please\s+", "", text, flags=re.I)
         lower = text.lower()

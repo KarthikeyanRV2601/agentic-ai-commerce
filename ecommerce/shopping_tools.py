@@ -41,10 +41,10 @@ REGISTRY = {tool["name"]: tool for tool in TOOL_DEFINITIONS}
 
 
 class TransactionDatabase:
-    """Let existing Store operations participate in the caller's atomic offline turn.
+    """Let existing Store operations participate in the caller's atomic local tool plan.
 
     The outer ChatService transaction owns commit/rollback. No network/model calls
-    may run inside it; a future LLM adapter needs a separate orchestration boundary.
+    may run inside it; model planning belongs outside this execution boundary.
     """
     def __init__(self, connection):
         self.connection = connection
