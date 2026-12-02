@@ -2,6 +2,19 @@
 
 [README](../README.md) · [Chat API](CHAT_API.md) · [Run instructions](RUNNING.md) · [Validation](VALIDATION.md#offline-shopping-chat--1-december-2026)
 
+## Current stage: optional Groq planning
+
+The default offline mode below is still available. The application now also supports opt-in
+Groq planning with `openai/gpt-oss-20b`; [GROQ.md](GROQ.md) explains setup and traces one natural-language
+request. Exact supported commands stay local. Other messages become one bounded plan of up to eight
+validated tool calls, executed atomically after network planning finishes. The final result comes
+from actual tool outcomes. Live model verification needs a locally configured API key and has not
+yet been performed. MCP and adaptive tool-observation loops remain future stages.
+
+The sections below explain the original offline mode; references to no model/network apply to that
+mode. The current `ChatService` performs replay/version preflight and closes its read transaction
+before either planner runs, then rechecks replay/version under the writer before executing effects.
+
 ## What this first version teaches
 
 The application opens a photo storefront at `/`; its chat button opens a shopping dialog, and `/chat`
@@ -78,9 +91,10 @@ sequenceDiagram
     participant Tools as ShoppingTools
     participant Store as Store / SQLite
     UI->>Chat: message + request_id + expected_version
-    Chat->>Store: BEGIN IMMEDIATE; look up replay
-    Chat->>Plan: plan(message)
+    Chat->>Store: Read replay/version; close snapshot
+    Chat->>Plan: plan(message, context)
     Plan-->>Chat: ToolCall[]
+    Chat->>Store: BEGIN IMMEDIATE; recheck replay/version
     Chat->>Tools: validate and execute calls
     Tools->>Store: cart/coupon/quote operations
     Store-->>Chat: structured observations
@@ -162,21 +176,21 @@ post-commit HTTP error, not a real network outage. Normal startup never imports 
 | Stage | Exercise | What must remain true |
 |---|---|---|
 | 1 — implemented | Trace add → coupon → checkout → Pay demo; reproduce a failed multi-add | Business rules live in Store; traces reflect executed tools |
-| 2 — next | Add an LLM planner and a bounded tool-call/observation loop | Model output is untrusted; validated schemas, allowed tools, max steps/time, no network calls holding a DB writer |
+| 2 — implemented, live evaluation pending | Groq produces one bounded local tool plan; an adaptive observation loop is next | Model output is untrusted; validated schemas, allowed tools, max steps/time, no network calls holding a DB writer |
 | 3 — next | Expose shopper tools through an MCP server with list/call operations | Bind tool calls to authenticated session context; keep payment confirmation outside autonomous tools |
 | 4 — later | Add order lookup, tracking, or support tools | Separate permissions, evaluate tool selection, and test failure/retry paths |
 
-For stage 2, first separate model planning from short mutation transactions and introduce a durable
-per-tool execution ledger/resume protocol. A client retry must not rerun already-completed additions
-with a fresh model-generated plan. The current whole-turn transaction is deliberately simpler and
-must not be copied unchanged into a network-backed agent loop.
+Planning now runs outside transactions, followed by one short transaction for the entire local plan
+and response. The replay/version double-check prevents duplicate effects. For an adaptive observation
+loop or external tool effects, add a durable per-tool execution ledger/resume protocol before splitting
+execution across transactions; the local atomic-plan approach does not provide those guarantees.
 
 `GET /chat/tools` exposes the current tool catalog for inspection. It is an ordinary JSON endpoint,
-**not MCP transport**; no MCP SDK, handshake, tools/call endpoint, or model integration is included yet.
+**not MCP transport**; no MCP SDK, handshake, or tools/call endpoint is included yet.
 
 ## Limits of this learning version
 
-- Fixed English commands and five seeded product aliases; no semantic understanding or autonomous reasoning.
+- Offline mode has fixed commands/aliases. Groq mode adds model interpretation; its accuracy requires live evaluation.
 - No authentication/authorization, quotas, CSRF tokens, or production HTTP hosting. Session/payment IDs
   act as local demo capability links; anyone with an ID can use the corresponding API. Keep the server local.
 - Chat and manual storefront use separate carts. Shared stock and coupons may change between preview and payment.

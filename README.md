@@ -1,13 +1,14 @@
 # Agentic AI Commerce
 
 **Application: The Daily Supply.** An agentic AI engineering learning project with a full-width
-ecommerce storefront, five everyday essentials, a shared shopping bag, an offline
-shopping assistant, coupon rewards, reviewed dummy payments, and administrator reporting. The UI
+ecommerce storefront, five everyday essentials, a shared shopping bag, a shopping
+assistant with offline and Groq modes, coupon rewards, reviewed dummy payments, and administrator reporting. The UI
 follows the provided UI mockups and wireframes with its own **plum, lilac, and cream** identity.
 
-**Current stage: offline agentic-shopping demo.** The assistant plans fixed English commands and
-executes eight validated tools. Groq was selected for the next learning stage; **LLM integration and
-MCP are not implemented yet**. No API key or private service is needed.
+**Current stage: optional Groq LLM planning + offline mode.** Eight validated shopper tools support
+cart changes, supplied coupons, and reviewed dummy checkout. Groq uses **`openai/gpt-oss-20b`** for
+natural-language planning; exact supported commands run locally. Offline mode remains the default
+and needs no key. **MCP is not implemented.** [Groq setup and guarantees](docs/GROQ.md).
 
 **Stack:** Python standard library · SQLite · HTML/CSS/vanilla JavaScript.
 
@@ -56,6 +57,23 @@ Open port 8001, complete one order, then use **Menu → Coupons → Generate cou
 code to the next bag. Each coupon is globally single-use. Keep the same n/x configuration when
 restarting an existing database. See [setup, configuration, and troubleshooting](docs/RUNNING.md).
 
+## Enable Groq natural-language shopping
+
+Create a key in [Groq Console](https://console.groq.com/keys), set it locally in the server terminal,
+and choose an unused database path for this n=1 demo:
+
+```sh
+export GROQ_API_KEY="REPLACE_WITH_YOUR_GROQ_KEY"
+python3 -m ecommerce --chat-engine groq --db data/groq-learning.sqlite3 --port 8001 --milestone 1 --discount-percent 10
+```
+
+Open `http://127.0.0.1:8001/chat` and try **“Could you put two bags of coffee and a mug in my basket,
+then get checkout ready?”** Groq proposes a bounded tool plan; the server validates and executes it.
+Review the payment page, then select **Pay demo**. The free tier has account/model request and token
+limits. [Configuration, data sent, errors, replay, and provider references](docs/GROQ.md).
+A live completion is still unverified because no API key was configured during implementation;
+automated and UI checks use explicit provider stubs.
+
 ## Agentic shopping flow
 
 1. Browse, search, filter, or sort the five products; choose a quantity and add to the bag.
@@ -87,7 +105,7 @@ confirmation can also be retried: the original order is returned. See the [retry
 |---|---|
 | Photo catalog | `/` or `/#shop`; product photos, live stock, search, collection filters, price sorting, quantity controls |
 | Shared shopping bag | `/#bag`; exact totals, quantity replacement, removal, coupon preview, checkout |
-| Shopping assistant | Header/floating chat button or `/chat`; eight tools, visible traces, persistent conversations, new session |
+| Shopping assistant | Header/floating chat button or `/chat`; offline or Groq planning, eight tools, visible traces, persistent conversations, new session |
 | Dummy payment | `/payment?id=...`; reviewed quote, explicit confirmation, immutable receipt and replay |
 | Admin overview | `/#report`; successful orders, gross/discount/net revenue, product quantities, coupon counts, refresh |
 | Coupon manager | `/#coupons`; milestone generation, available/redeemed ledger, apply to current bag |
@@ -96,7 +114,7 @@ confirmation can also be retried: the original order is returned. See the [retry
 
 ## Complete feature and error screenshot gallery
 
-**84 current-design browser captures** cover every implemented user-facing feature, the main shopping
+**84 offline-mode browser captures** cover the storefront features, the main shopping
 journeys, empty states, applicable validation errors, and recovery. Click an image for full size.
 Each section expands independently. [The coverage index and reproduction guide](docs/FEATURE_GALLERY.md)
 list all captures, actions, fixture boundaries, and viewport sizes; the [manifest](docs/screenshots/current/manifest.json)
@@ -266,7 +284,7 @@ The earlier standalone storefront remains at /store with an independent manual c
 flowchart LR
     UI[Catalog, bag and chat] --> HTTP[Python HTTP adapter]
     HTTP --> Chat[ChatService]
-    Chat --> Planner[Offline command planner]
+    Chat --> Planner[Offline or Groq planner]
     Planner --> Tools[Validated shopper tools]
     Tools --> Store[Store domain service]
     Pay[Dummy payment confirmation] --> HTTP
@@ -277,8 +295,9 @@ flowchart LR
     Chat --> DB
 ```
 
-The catalog, bag, and chat submit through the same conversation endpoint. The planner proposes tool
-calls; the server allowlists tools, validates arguments, and supplies the cart identity. It never
+The catalog, bag, and chat submit through the same conversation endpoint. A short read snapshot
+precedes planning; Groq network calls run outside database transactions. The server then rechecks
+replay and conversation version in a write transaction, validates tools, and supplies the cart identity. It never
 accepts prices or discounts from the client. No model or external network call runs inside a database transaction.
 
 | Guarantee | Where it is enforced |
@@ -319,7 +338,8 @@ python3 -m compileall -q ecommerce tests examples
 git diff --check
 ```
 
-Latest run: **41 Python tests and 5 JavaScript tests passed**. Node.js 18+ is optional and needed
+Latest run: **54 Python tests and 5 JavaScript tests passed**. The 13 new Groq tests use stubbed
+provider responses; no live completion is claimed. Node.js 18+ is optional and needed
 only for JavaScript checks. Python tests use temporary databases and ephemeral localhost ports.
 They cover domain/HTTP behavior, competing stock/coupon requests, durable replay, rollback, exact
 money, reports, chat versions/tool validation, and reviewed-payment conflicts. The JavaScript suite
@@ -341,6 +361,7 @@ milestone generation, a discounted checkout, and durable replay. It consumes six
 | [Current storefront](docs/STOREFRONT.md) | Reference direction, palette, product photos, shared cart, routes, responsive behavior |
 | [Feature gallery and reproduction](docs/FEATURE_GALLERY.md) | All 84 captures, feature coverage, fixture instructions, viewport index |
 | [Laptop/mobile mockup sources](docs/mockups/README.md) | Actual screenshot sources, HTML/CSS frames, rendering instructions |
+| [Groq LLM integration](docs/GROQ.md) | Key setup, model configuration, planning boundary, replay guarantees, provider errors, validation limits |
 | [Agentic engineering learning guide](docs/AGENTIC_AI.md) | Offline planner, tool contracts, state, transaction boundaries, LLM/MCP next steps |
 | [Chat and dummy payment API](docs/CHAT_API.md) | Sessions, request replay/versioning, traces, quote review, payment confirmation |
 | [Core HTTP API](docs/API.md) | Requests/responses, status/error codes, checkout keys, executable curl flow |
@@ -355,7 +376,8 @@ milestone generation, a discounted checkout, and durable replay. It consumes six
 
 ## Limitations and agentic AI roadmap
 
-- The chat understands a fixed English command grammar. Groq/LLM planning and MCP transport are future work.
+- Offline mode uses a fixed command grammar. Groq mode adds probabilistic natural-language planning;
+  live model accuracy is not yet evaluated. Adaptive model/tool loops and MCP transport are future work.
 - Payments are simulated. There are no real charges, taxes, shipping, refunds, stock holds, or coupon expiry/ownership.
 - Customer/admin authentication is absent. Conversation IDs and payment links are identifiers, not an access-control system.
 - SQLite and the standard-library HTTP server target local, single-host evaluation. Production needs authentication,
@@ -363,9 +385,10 @@ milestone generation, a discounted checkout, and durable replay. It consumes six
 - No automated browser regression suite, physical-device testing, formal accessibility audit, process-kill/power-loss
   campaign, prolonged load test, or exhaustive network-interleaving validation is claimed.
 
-The next learning step is an LLM planner behind the same validated tools. Model/MCP network calls
-must run outside SQLite writer transactions; durable per-tool execution/resume records are needed
-before allowing external effects. See [the staged learning plan](docs/AGENTIC_AI.md).
+The next learning steps are live Groq evaluation, an adaptive model/tool-observation loop, and MCP.
+All model/network calls must stay outside SQLite writer transactions. External tools or an adaptive
+loop need durable per-tool execution/resume records beyond the current atomic local plan.
+See [the staged learning plan](docs/AGENTIC_AI.md).
 
 Original assignment effort was **about 1 hour 10 minutes of AI-assisted work**. Later chat, redesign,
 and this expanded gallery/mockup work are excluded from that estimate; separately tracked personal
@@ -378,6 +401,7 @@ ecommerce/
   db.py, schema.sql          SQLite initialization, seed data, connections and constraints
   service.py                Cart, quote, atomic checkout, coupons and reports
   offline_planner.py        Deterministic message-to-tool planning
+  groq_planner.py           Bounded natural-language planning through Groq
   shopping_tools.py         Eight allowlisted tool contracts and server-owned cart context
   chat.py                   Durable turns, version checks and dummy payment orchestration
   http.py, __main__.py       JSON/static HTTP adapter and CLI

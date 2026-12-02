@@ -6,7 +6,7 @@
 
 The later offline chat learning extension (1 December 2026) is outside the original submission scope
 and the estimate below. The later storefront redesign, 84-image feature gallery, four device mockups,
-and documentation refresh are also excluded. This later implementation, automated testing, browser
+documentation refresh, and later Groq integration are also excluded. This later implementation, automated testing, browser
 validation, and documentation were AI-assisted. No separately tracked personal effort is claimed for that extension.
 
 | Work area | Approximate active effort |

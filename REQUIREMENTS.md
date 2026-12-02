@@ -150,3 +150,14 @@ stale tabs, repeated/concurrent additions, payment retries, last-unit and coupon
 API/protocol-only failure codes are covered at the domain/HTTP boundary rather than fabricated as
 browser features. Controlled fixture screenshots, browser viewport tests, and device presentations
 do not claim real outages, physical hardware validation, or exhaustive interleaving coverage.
+
+## Groq integration — 2 December 2026
+
+| Requirement | Implementation / evidence |
+|---|---|
+| LLM1 Groq free-tier integration with GPT-OSS 20B | `groq_planner.py`, fixed HTTPS Chat Completions endpoint, existing eight schemas, exact-command routing, bounded natural-language plan |
+| LLM2 Preserve validation/replay/payment | Replay/version checks before and after network planning; atomic local tool effects/result; domain validation; explicit Pay demo; concurrent/stale/rollback tests |
+| LLM3 Configuration/documentation/tests | Opt-in CLI, server-only key, ignored env files, mode/model UI labels, GROQ.md and updated guides, 54 Python + 5 JavaScript tests passing |
+
+Live Groq inference remains unverified because no key was configured. Contract tests and browser
+checks use explicit provider stubs; this does not claim real-model semantic accuracy or account access.

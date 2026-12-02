@@ -62,8 +62,8 @@ Escape-to-close for shopping chat. There are no external font or image-CDN depen
 
 Desktop checks used a 1280px browser; mobile catalog/bag checks used a 390px viewport and confirmed
 that page width matched viewport width. This is targeted responsive verification, not a formal
-accessibility audit. Groq was selected for a later LLM integration; this UI revision remains an
-explicitly labelled offline demo, as requested when the task was reordered.
+accessibility audit. The later [Groq integration](GROQ.md) adds opt-in natural-language planning and a dynamic
+mode/model note; the original offline mode remains the default. Older captures show offline mode.
 
 ## Complete current gallery and device previews
 

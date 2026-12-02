@@ -66,10 +66,12 @@ The later extension adds a five-product photo storefront, a shared bag/chat cart
 offline shopper tools, persistent replayable conversation turns, version conflict detection, reviewed
 dummy payment links, and retry-safe confirmation. The README now embeds all 84 current feature/error
 captures and four screenshot-based device presentations. Reproduction guides label controlled failure
-conditions separately from ordinary user flows. Current validation: **41 Python tests and 5 JavaScript
+conditions separately from ordinary user flows. Validation at that stage: **41 Python tests and 5 JavaScript
 tests passed**; the latter cover the original storefront's checkout-state logic, not an automated DOM suite.
 
-Groq was selected as a future planner provider, but no LLM/MCP or real payment integration is present.
+The subsequent [Groq integration](GROQ.md) adds opt-in LLM planning; current regression validation
+is **54 Python tests and 5 JavaScript tests passed** with stubbed provider responses. No live Groq
+completion, MCP, or real payment integration is claimed.
 The original 70-minute estimate below excludes all later learning/redesign/gallery/mockup work.
 See [VALIDATION.md](VALIDATION.md) and [TIME_SPENT.md](TIME_SPENT.md) for exact scope. This extension
 is published in coherent feature and documentation increments; the final handoff gives their commit

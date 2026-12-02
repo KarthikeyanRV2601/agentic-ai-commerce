@@ -2,6 +2,36 @@
 
 [Back to README](../README.md) · [Run instructions](RUNNING.md) · [API reference](API.md) · [Design decisions](../DECISIONS.md)
 
+## Groq planning integration — 2 December 2026
+
+| Check | Command or method | Observed result |
+|---|---|---|
+| Full regression suite | `python3 -m unittest discover -s tests -v` | **54 tests passed**, including 13 new Groq contract/orchestration checks |
+| Client checkout-state suite | `node --test tests/checkout_state.test.mjs` | **5 tests passed** |
+| UI script syntax | `node --check ecommerce/static/chat.js` | Passed after mode-label and in-dialog error changes |
+| Missing-key startup | Subprocess CLI test with GROQ_API_KEY absent | Exit 2 with configuration message; no database created |
+| Model validation | Stubbed real response envelope through GroqPlanner | Eight allowed tools only, bounded plan, strict JSON, no invented coupon, no pay/admin/foreign cart arguments |
+| Durable execution | Concurrent identical plans and restarted replay | One committed cart effect; completed replay makes no model request |
+| Writer boundary | Block stubbed planning, acquire an independent writer, change conversation | Writer acquired during planning; stale result rejected with CONVERSATION_CHANGED |
+| Error handling | Stubbed HTTP/auth/quota/timeout/transport/malformed/oversized responses | Explicit safe errors; no raw provider body/key leaked; no automatic provider retry |
+| UI, controlled provider stub | Actual browser message input, tool disclosure, mode/model note, checkout redirect, Pay demo, receipt reload | Two coffees and one mug, 4098 cents; same confirmed receipt after reload |
+| UI retry, controlled provider stub | One injected LLM_RATE_LIMITED, reload, Retry last message safely | Visible error in the dialog, locked mutations while pending, recovery without cart changes |
+| Documentation and source checks | Local target/anchor scan, credential-pattern scan, compilation, `git diff --check` | 17 Markdown files and 371 local targets/anchors pass; no credential patterns; Python compilation and whitespace pass |
+
+**Validation Anchor Used:** `python3 -m unittest discover -s tests -v`
+
+All model outputs in these checks are controlled stubs, not live Groq completions. A temporary local
+UI fixture replaced only the provider response; planning validation, tools, transactions, HTTP, browser
+state, and payment were the real application. An initial UI check showed the provider error was behind
+the dialog; rendering it inside the dialog was corrected and verified. The first unprivileged HTTP
+test run could not bind a socket under the sandbox; the complete socket-enabled run passed.
+
+No API key is configured in the implementation environment. Live account/model access, provider
+semantic accuracy, actual quota/latency, and end-to-end TLS/network behavior remain unverified.
+The configured mode label is not a successful provider connectivity check. Existing screenshots
+record the earlier offline mode; no synthetic screenshot is presented as live model evidence.
+See [GROQ.md](GROQ.md) for setup and exact guarantees. No MCP or external payment was added.
+
 ## Complete feature gallery and device documentation — 1 December 2026
 
 This is the latest validation pass; earlier records below retain their original scope and counts.

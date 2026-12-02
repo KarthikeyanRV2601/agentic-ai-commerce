@@ -2,6 +2,7 @@
 
 [README](../README.md) · [Learning guide](AGENTIC_AI.md) · [Core store API](API.md)
 
+The server can use the default offline planner or opt-in [Groq planning](GROQ.md).
 Base URL: `http://127.0.0.1:8000`. Requests/responses follow the JSON body, size, error, and same-origin
 rules in the core API reference. No credentials are required for this local demonstration.
 
@@ -10,7 +11,7 @@ rules in the core API reference. No credentials are required for this local demo
 | `GET /` or `/chat` | — | Current storefront HTML; `/chat` also opens the offline chat dialog |
 | `GET /store` | — | Original storefront HTML; hash routes include `#products`, `#cart`, `#coupons`, `#report` |
 | `GET /payment?id={id}` | — | Dummy payment HTML; page fetches the record below |
-| `GET /chat/tools` | — | `200 {mode: "offline-demo", tools: [{name, description, inputSchema}, ...]}` |
+| `GET /chat/tools` | — | `200 {mode: "offline-demo" or "groq", model: null or model ID, tools: [...]}` |
 | `POST /chat/sessions` | `{}` | `201` session snapshot and empty `turns`; `Location` identifies the session |
 | `GET /chat/sessions/{id}` | — | `200` current snapshot plus latest 50 turns in ascending order |
 | `POST /chat/sessions/{id}/messages` | `{request_id, message, expected_version}` | `200` completed turn; includes business errors inside `error` |
@@ -47,7 +48,7 @@ Response fields:
 | `error` | `null` or `{code, message, details}` for a command/tool failure |
 | `trace` | `[{tool, arguments, status, result?, error?}]`; statuses `ok`, `error`, `rolled_back` |
 | `redirect_url` | `null` or `/payment?id=...` after a successful `checkout` command |
-| `session` | Snapshot with `id`, `version`, `mode`, `cart`, `coupon_code`, `quote`, `quote_error`, `order`, `payment_url` |
+| `session` | Snapshot with `id`, `version`, `mode`, `model`, `cart`, `coupon_code`, `quote`, `quote_error`, `order`, `payment_url` |
 
 `quote`/`order` are nullable. Quotes have `currency`, `coupon_code`, `discount_percent`, `gross_cents`,
 `discount_cents`, `net_cents`, and item snapshots (`product_id`, `product_name`, price, quantity,
@@ -91,3 +92,21 @@ Amounts and coupon status are revalidated within the final checkout transaction.
 continues to show its original receipt after later cart or catalog changes.
 
 These are dummy payments only. No card data or external provider calls are implemented.
+
+## Groq planning errors and replay
+
+The message body and payment API do not change in Groq mode. `model` in snapshots/tool metadata
+identifies the configured model, not a verified provider health state. Older saved responses may
+omit this additive field; refresh the session for current configuration.
+
+Groq planning occurs after a read-only replay/version check and outside every database transaction.
+The writer transaction then rechecks replay/version before running the whole local tool plan and
+saving the response atomically. Committed retries skip planning. Concurrent identical uncommitted
+requests may invoke Groq more than once, while their effects still commit once. A changed version
+rejects the stale plan. No per-tool network loop is implemented.
+
+`503 LLM_RATE_LIMITED`, `503 LLM_AUTH_FAILED`, `503/502 LLM_UNAVAILABLE`, `504 LLM_TIMEOUT`, and
+`502 LLM_INVALID_RESPONSE` are protocol-level failures. They save no turn and change no version or
+cart. Retain and retry the exact original request envelope. A normal tool/business failure remains
+a saved `200` response with `error` and rolled-back traces. Model clarifications execute no tools and
+are prefixed `No changes made.`; successful action summaries are constructed from actual outcomes.

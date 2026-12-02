@@ -2,6 +2,30 @@
 
 [Back to README](README.md) · [API reference](docs/API.md) · [Run instructions](docs/RUNNING.md) · [Validation evidence](docs/VALIDATION.md) · [Time spent](docs/TIME_SPENT.md)
 
+## Groq planning boundary — 2 December 2026
+
+The user selected Groq's Free tier and OpenAI GPT-OSS 20B. The new `GroqPlanner` keeps exact commands
+local and sends other messages to a fixed HTTPS Groq endpoint with the existing eight tool schemas,
+current catalog/cart/coupon context, and six recent exchanges. No key is sent to the browser or stored
+in the database. Offline startup remains the default; Groq requires an explicit flag and server key.
+
+The selected first LLM step is one bounded plan, not an adaptive tool-observation loop. The server
+reads replay/version/context and closes the read transaction before planning. A short writer then
+rechecks replay/version, executes all local tools, and commits their effects and saved response
+together. Savepoints retain all-or-nothing compound operations. This reuses the existing turn ledger
+without a schema change because no executed tool has an external effect. External tools or adaptive
+loops will require a separate durable per-tool resume design.
+
+Committed retries never call the model again. Concurrent uncommitted duplicates can spend quota
+more than once, but only one effect/result commits. A version change during planning rejects the
+stale plan. Invalid provider replies and provider outages produce explicit retryable errors before
+effects, with no silent engine fallback. A model may still misunderstand intent within valid schemas;
+reviewing the bag/quote and explicit Pay demo remain necessary product steps.
+
+Validation: 54 Python and 5 JavaScript tests passed, including 13 Groq contract/orchestration tests.
+Provider responses are stubbed; no live completion is claimed without a configured key. See
+[GROQ.md](docs/GROQ.md) and the current [validation record](docs/VALIDATION.md).
+
 ## Decision: Actual screenshot evidence and reproducible device presentations
 
 The user requested screenshots for every feature, errors/flows, laptop/mobile mockups, README

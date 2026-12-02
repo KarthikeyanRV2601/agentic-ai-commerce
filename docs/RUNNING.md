@@ -41,6 +41,21 @@ See [the storefront guide](STOREFRONT.md) for current pages and interactions, th
 [84-image gallery](FEATURE_GALLERY.md) for feature/error reproduction, and the
 [device mockup guide](mockups/README.md) for static laptop/mobile preview sources.
 
+## Optional Groq mode
+
+The offline server above needs no key. For natural-language planning, set a server-side key from
+[Groq Console](https://console.groq.com/keys) and start an unused n=1 learning database:
+
+```sh
+export GROQ_API_KEY="REPLACE_WITH_YOUR_GROQ_KEY"
+python3 -m ecommerce --chat-engine groq --db data/groq-learning.sqlite3 --port 8001 --milestone 1 --discount-percent 10
+```
+
+Do not commit the key or put it in browser code. `.env` files are ignored but are not loaded by the
+application. In Groq mode, exact supported commands remain local; other language invokes the
+configured model. Provider failures are explicit, with safe retry and no silent offline fallback.
+See [GROQ.md](GROQ.md) for limits, troubleshooting, data flow, and the unverified live-test boundary.
+
 ## Configuration
 
 | Option | Default | Meaning |
@@ -50,6 +65,9 @@ See [the storefront guide](STOREFRONT.md) for current pages and interactions, th
 | `--port` | `8000` | HTTP port; the frontend and API share it |
 | `--milestone` | `5` | `n`: successful orders per coupon milestone, integer 1–1,000,000 |
 | `--discount-percent` | `10` | `x`: coupon discount, integer 1–100 |
+| `--chat-engine` | `offline` | `offline` or `groq`; Groq requires server environment `GROQ_API_KEY` |
+| `--groq-model` | `GROQ_MODEL` or `openai/gpt-oss-20b` | Groq tool-capable model ID |
+| `--llm-timeout` | `15` | Groq request timeout in seconds, range 1–30 |
 
 `n`, `x`, and USD currency are persisted when the database is initialized. Restart with the same
 `--db`, `--milestone`, and `--discount-percent` values. Changing reward configuration for an existing

@@ -89,7 +89,8 @@ in the automated tests. None of these fixture modules is imported by `python3 -m
 The gallery documents the implemented browser surface. It does not turn protocol-only conditions
 into fake UI features. Malformed JSON, invalid fields, wrong methods, idempotency payload conflicts,
 and concurrent request invariants are tested at the domain/HTTP boundary; see [VALIDATION.md](VALIDATION.md).
-The suite has 41 Python tests and 5 original client checkout-state tests. Browser interactions were
+At capture time the suite had 41 Python tests and 5 original client checkout-state tests.
+The later Groq integration raises the Python count to 54; see [GROQ.md](GROQ.md). Browser interactions were
 performed through automation, but no persistent automated DOM regression suite was added.
 LLM/MCP, real payments, production operations, and physical devices are outside current validation.
 
