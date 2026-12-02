@@ -15,8 +15,8 @@ The hero image, icons, scripts, and styles are served locally.
 ## Clone and start
 
 ```sh
-git clone https://github.com/KarthikeyanRV2601/the-daily-supply.git
-cd the-daily-supply
+git clone https://github.com/KarthikeyanRV2601/agentic-ai-commerce.git
+cd agentic-ai-commerce
 python3 --version
 python3 -c 'import sqlite3; print(sqlite3.sqlite_version)'
 python3 -m ecommerce --db data/store.sqlite3 --milestone 5 --discount-percent 10

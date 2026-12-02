@@ -1,8 +1,9 @@
-# The Daily Supply
+# Agentic AI Commerce
 
-A full-width ecommerce storefront with five everyday essentials, a shared shopping bag, an offline
+**Application: The Daily Supply.** An agentic AI engineering learning project with a full-width
+ecommerce storefront, five everyday essentials, a shared shopping bag, an offline
 shopping assistant, coupon rewards, reviewed dummy payments, and administrator reporting. The UI
-follows the supplied IKEA layout references with its own **plum, lilac, and cream** identity.
+follows the provided UI mockups and wireframes with its own **plum, lilac, and cream** identity.
 
 **Current stage: offline agentic-shopping demo.** The assistant plans fixed English commands and
 executes eight validated tools. Groq was selected for the next learning stage; **LLM integration and
@@ -35,8 +36,8 @@ Requires **Python 3.11+** with SQLite support and a modern browser with JavaScri
 There are no packages to install, frontend build steps, separate database servers, or credentials.
 
 ```sh
-git clone https://github.com/KarthikeyanRV2601/the-daily-supply.git
-cd the-daily-supply
+git clone https://github.com/KarthikeyanRV2601/agentic-ai-commerce.git
+cd agentic-ai-commerce
 python3 -m ecommerce
 ```
 
@@ -55,7 +56,7 @@ Open port 8001, complete one order, then use **Menu → Coupons → Generate cou
 code to the next bag. Each coupon is globally single-use. Keep the same n/x configuration when
 restarting an existing database. See [setup, configuration, and troubleshooting](docs/RUNNING.md).
 
-## Try the shopping flow
+## Agentic shopping flow
 
 1. Browse, search, filter, or sort the five products; choose a quantity and add to the bag.
 2. Open **Shopping bag** to change quantities, remove items, and apply/remove an optional coupon.
@@ -259,7 +260,7 @@ The earlier standalone storefront remains at /store with an independent manual c
 
 </details>
 
-## Architecture and correctness
+## Agentic shopping architecture and correctness
 
 ```mermaid
 flowchart LR
@@ -352,7 +353,7 @@ milestone generation, a discounted checkout, and durable replay. It consumes six
 | [Historical UI walkthrough](docs/UI_WALKTHROUGH.md) | Original 24-image layout and recovery demonstration retained as history |
 | [Image provenance](ecommerce/static/ASSETS.md) | Local hero/product images and generation method |
 
-## Limitations and next stage
+## Limitations and agentic AI roadmap
 
 - The chat understands a fixed English command grammar. Groq/LLM planning and MCP transport are future work.
 - Payments are simulated. There are no real charges, taxes, shipping, refunds, stock holds, or coupon expiry/ownership.
@@ -386,4 +387,4 @@ examples/                   API demo and isolated local screenshot/recovery fixt
 docs/                       API/run/learning guides, screenshots and device mockup sources
 ```
 
-Repository: [KarthikeyanRV2601/the-daily-supply](https://github.com/KarthikeyanRV2601/the-daily-supply).
+Repository: [KarthikeyanRV2601/agentic-ai-commerce](https://github.com/KarthikeyanRV2601/agentic-ai-commerce).

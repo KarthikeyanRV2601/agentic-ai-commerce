@@ -8,7 +8,7 @@ relative to this repository. Tests are in `tests/test_store.py` and `tests/test_
 | Requirement | Implementation / evidence |
 |---|---|
 | UI1 Full-width storefront | Edge-to-edge header/footer and fluid page layout in `chat.html`/`chat.css`; no framed sidebar shell |
-| UI2 Supplied IKEA-style structure | Top navigation, rounded search, photo grid, filters/sort, separate shopping bag and summary |
+| UI2 Provided UI mockups and wireframes | Top navigation, rounded search, photo grid, filters/sort, separate shopping bag and summary |
 | UI3 Different palette | Deep plum, soft lilac, warm cream; own branding and generated assets |
 | UI4 Minimal catalog with matching images | Five original SKUs; five local 800px product photos; asset routes tested for MIME/HEAD and file allowlisting |
 | UI5 Preserve shopping flows | Catalog and chat share a cart through existing message API; quantities/removal, coupon errors, checkout, payment/receipt, administration verified in browser |

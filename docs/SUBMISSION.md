@@ -9,7 +9,9 @@ subsequent working-tree changes.
 
 ## Repository
 
-Submission destination: [KarthikeyanRV2601/the-daily-supply](https://github.com/KarthikeyanRV2601/the-daily-supply).
+Repository project: **Agentic AI Commerce**. Application name: **The Daily Supply**.
+
+Submission destination: [KarthikeyanRV2601/agentic-ai-commerce](https://github.com/KarthikeyanRV2601/agentic-ai-commerce).
 The deliverable is this Git repository and its committed files. The assignment does not specify an
 email recipient, portal, repository name, or a requirement to deploy a public running website.
 

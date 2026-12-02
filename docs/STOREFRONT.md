@@ -2,14 +2,14 @@
 
 [README](../README.md) · [Learning guide](AGENTIC_AI.md) · [Run instructions](RUNNING.md) · [Validation](VALIDATION.md)
 
-The current storefront follows the supplied IKEA references: a full-width white page, a top
+The current storefront follows the provided UI mockups and wireframes: a full-width white page, a top
 navigation bar, rounded search, collection filters, generous product photography, and a separate
 shopping bag with an order summary. The Daily Supply retains its own branding. The palette uses
 deep plum (`#382548`), soft lilac (`#eeebf4`), warm cream (`#f5f0e8`), and charcoal text.
 
 The five original products and prices are retained. Each has a locally served generated product
 photo; [asset provenance](../ecommerce/static/ASSETS.md) records the subjects and production method.
-The reference's restaurant ordering fields, IKEA branding, account features, delivery promises,
+The reference's restaurant ordering fields, third-party branding, account features, delivery promises,
 ratings, and shipping charges were not added as application features.
 
 ## Run

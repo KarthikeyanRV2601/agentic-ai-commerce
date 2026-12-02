@@ -22,11 +22,11 @@ of these fixtures. No new runtime dependency, LLM integration, or production gua
 
 ## Storefront redesign — 1 December 2026
 
-The user replaced the proposed point-of-sale layout with IKEA storefront references and requested a
-different palette, full-width layout, and a minimal product collection with matching images. The final
+The provided UI mockups and wireframes guided the storefront redesign, with a distinct color
+palette, full-width layout, and a minimal product collection with matching images. The final
 direction uses a top navigation bar, rounded search, spacious product grid, a separate bag page with
 an order summary, and The Daily Supply's own plum/lilac/cream visual identity. Restaurant fields,
-IKEA branding, unimplemented account features, ratings, delivery promises, and shipping charges were
+third-party branding, unimplemented account features, ratings, delivery promises, and shipping charges were
 not introduced. The five existing products retain their IDs, prices, and inventory rules.
 
 Five new product photos were generated separately and prepared as local JPEGs. Their provenance is
